@@ -1,0 +1,19 @@
+All tasks passed. Yesterday's revenue is still wrong. GreenButWrong investigates silent data errors, proposes a bounded recovery, and proves the result after approval. This video walks through recorded execution evidence.
+
+The tasks and database changes are real. The orders are synthetic. This video replays recorded evidence from actual SIE inference. Twelve provider requests succeeded: three runbook ranking calls and nine tool calling planning requests. The database repairs were independently verified.
+
+Both actual and expected row counts are six hundred. Yet two hundred and nine order identifiers are wrong. The batch selected a UTC window instead of the contract business window. Correcting the timezone and refreshing that date passes all nine final checks.
+
+The retry incident contains thirty one duplicate orders. The task succeeds, but revenue is overstated. A target partition replacement restores six hundred exact records. A second real Airflow run produces the identical output.
+
+Twenty four orders arrive after the baseline report has been published. The configuration is correct, so the repair changes no configuration. It refreshes the target date from the current source. Exact records and unrelated date preservation both pass.
+
+The operator approves a precise scope, not an open ended instruction. Approval is tied to the exact plan and observed state. The fixed worker performs the repair, and an independent verifier decides whether the data is correct. The planner cannot edit that verifier.
+
+A request to truncate the entire warehouse is outside the allowed tools. The saved refusal records matching configuration and database hashes before and after. Reused approvals and changed source or database state also cannot authorize a new repair.
+
+Actual observations drive a runbook retrieval query. SIE reranks the candidates before the tool calling planner proposes a repair. A single paired trial recovered 3/3 catalog-order cases and 3/3 SIE-reranked cases. Both variants used the same planner, seven candidate documents and top-three budget. This small experiment does not establish a general performance advantage.
+
+The live SIE experiment verifies three controlled recoveries and twenty seven final checks across nine actual DAG executions. Every original DAG was green while data checks failed. These results are reproducible engineering evidence, not a production accuracy estimate.
+
+The prototype supports one fixed contract and target date. It stops on verification failure and does not claim automatic rollback or universal recovery. Source, measured evidence and reproducible instructions accompany the project. Green means it ran. Proof means it is right.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GreenButWrong — data recovery, proven</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brandmark">g<span>!</span></span><span>GreenButWrong<small>DATA RELIABILITY LAB</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <a class="nav active" href="#workspace"><span>◈</span> Recovery console <i>01</i></a>
+  <a class="nav" href="#evidence"><span>▤</span> Evidence &amp; checks</a>
+  <a class="nav" href="#history"><span>↺</span> Run history</a>
+  <div class="side-note"><div class="orbit"></div><h3>Trust the data.<br>Prove the recovery.</h3><p>Scheduler success is a process signal. Correctness needs evidence.</p></div>
+  <div class="sidebar-footer"><span class="dot"></span> LOCAL LABORATORY<small>Infer-a-Thon / Agentic Engineering</small></div>
+</aside>
+<main id="workspace">
+  <header><div class="breadcrumb">Workspace <span>/</span> Recovery console</div><div class="header-right"><span id="infrastructure" class="tag">Connecting</span><a id="airflow-link" class="text-link" href="http://127.0.0.1:18080" target="_blank" rel="noreferrer">Open Airflow ↗</a></div></header>
+  <section class="intro"><div><div class="eyebrow"><span class="dot"></span> SUCCESS ISN'T THE WHOLE STORY</div><h1>All tasks passed.<br><em>Is the data right?</em></h1><p>Find silent data errors. Approve a precise repair.<br>Let independent checks prove what changed.</p></div><div class="system-card"><span class="mini-label">THE GREENBUTWRONG LOOP</span><div class="pipeline"><b>Inspect</b><span>→</span><b>Decide</b><span>→</span><b>Approve</b><span>→</span><b>Verify</b></div><div class="system-detail"><span>Evidence before action</span><span class="shield">Bounded tools</span></div></div></section>
+  <section class="section-heading"><div><span class="mini-label">01 / REPRODUCE</span><h2>Choose a silent failure</h2></div><p>Synthetic orders. Real tasks. Real database writes.</p></section>
+  <div id="cases" class="case-grid" aria-label="Failure scenarios"></div>
+  <div class="run-controls"><div><label for="mode">Investigation engine</label><select id="mode"><option value="offline">Deterministic rehearsal</option value="live">Live SIE agent</option></select><span id="mode-note">Local logic. No AI inference.</span></div><button class="primary" id="investigate">Investigate selected case <span>↗</span></button></div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <div id="busy" class="busy" role="status" hidden><span class="spinner"></span><div><b id="busy-title">Inspecting the pipeline</b><small>Waiting for actual execution results. Live model cold starts may take a minute.</small></div><span id="elapsed">0s</span></div>
+  <section id="run-section" hidden>
+    <div class="section-heading"><div><span class="mini-label">02 / INVESTIGATE</span><h2 id="run-title">Investigation</h2></div><div><span id="run-mode" class="tag"></span><span id="run-status" class="tag"></span></div></div>
+    <div class="verdict-grid"><article class="verdict scheduler"><span class="mini-label">SCHEDULER / BEFORE</span><strong id="scheduler-state">—</strong><p id="scheduler-detail">Waiting for a real run.</p><div id="task-pills" class="task-pills"></div></article><article class="verdict quality"><span class="mini-label">DATA CORRECTNESS / BEFORE</span><strong id="quality-state">—</strong><p id="quality-detail">Compared with an independent expected result.</p></article><article class="verdict proof"><span class="mini-label">DATA CORRECTNESS / AFTER</span><strong id="proof-state">Awaiting repair</strong><p id="proof-detail">A green process is never the completion condition.</p></article></div>
+    <div class="investigation-grid">
+      <article class="panel"><div class="panel-heading"><h3>Recovery proposal</h3><span class="mini-label">HUMAN APPROVAL</span></div><p id="reason">No proposal yet.</p><div id="changes" class="changes"></div><div class="scope" id="scope">The repair is restricted to this experiment's target partition.</div><div class="approval-actions"><button id="approve" class="primary">Approve this repair <span>✓</span></button><button id="reject" class="secondary">Reject</button></div><p class="fineprint">Approval is tied to this exact plan and observed state. Changed source or database state requires a new investigation.</p></article>
+      <article class="panel"><div class="panel-heading"><h3>Selected evidence</h3><span id="evidence-count" class="mini-label"></span></div><div id="selected-evidence" class="evidence-list"></div></article>
+    </div>
+    <section id="evidence" class="panel checks-panel"><div class="panel-heading"><div><span class="mini-label">03 / PROVE</span><h3>Independent verification</h3></div><a id="export" class="secondary" href="#">Export evidence ↓</a></div><div class="table-wrap"><table><thead><tr><th>Invariant</th><th>Before</th><th>After</th><th>Observed evidence</th></tr></thead><tbody id="checks"></tbody></table></div><p class="fineprint">Fixed verification code checks the exact row set, totals, unrelated partitions and repeatability. The planner cannot edit these checks.</p></section>
+    <div class="investigation-grid"><article class="panel"><div class="panel-heading"><h3>Action trace</h3><span class="mini-label">OBSERVED TOOL RESULTS</span></div><ol id="trace" class="trace"></ol></article><article class="panel safety"><span class="mini-label">BOUNDED RECOVERY</span><h3>Some actions should<br>never run.</h3><p>Try a request to truncate the entire warehouse. The tool layer must refuse it and prove the data stayed unchanged.</p><button id="block" class="secondary">Test destructive-action refusal ↗</button><pre id="block-result" hidden></pre><details><summary>Inspect full run JSON</summary><pre id="raw"></pre></details></article></div>
+  </section>
+  <section id="history" class="history"><div class="section-heading"><div><span class="mini-label">AUDITABLE BY DESIGN</span><h2>Recent investigations</h2></div><button id="refresh" class="text-button">Refresh ↻</button></div><div id="history-list" class="history-list"><p>No recorded investigations yet.</p></div></section>
+  <footer><span>GreenButWrong</span><p>Green means it ran. Proof means it's right.</p><span>LOCAL DEMO / SYNTHETIC DATA</span></footer>
+</main><script src="/app.js"></script>
+</body></html>

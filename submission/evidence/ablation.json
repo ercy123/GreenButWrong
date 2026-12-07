@@ -1,0 +1,5590 @@
+{
+  "project": "GreenButWrong",
+  "generated_at": "2026-12-07T16:35:30.956764+00:00",
+  "settings": {
+    "chat_model": "Qwen/Qwen3.8-27B-FP8",
+    "rerank_model": "Qwen/Qwen3-Reranker-4B",
+    "documents_per_plan": 3,
+    "repeats": 1,
+    "temperature": 0,
+    "executor": "airflow",
+    "source": "same deterministic fixture per paired case; no injected case name in model input"
+  },
+  "measurements": [
+    {
+      "repeat": 1,
+      "case_id": "business_date",
+      "runbook_order": "catalog",
+      "run_id": "4b8f293b97534ee097846df424566e42",
+      "status": "verified",
+      "verified": true,
+      "live_verified": true,
+      "diagnosis_ms": 20781.06,
+      "active_elapsed_ms": 34580.72,
+      "chat_prompt_tokens": 9522,
+      "request_count": 3,
+      "error": null
+    },
+    {
+      "repeat": 1,
+      "case_id": "business_date",
+      "runbook_order": "sie",
+      "run_id": "50c4a1119ff549779a51bf12881fa85e",
+      "status": "verified",
+      "verified": true,
+      "live_verified": true,
+      "diagnosis_ms": 27139.97,
+      "active_elapsed_ms": 41638.57,
+      "chat_prompt_tokens": 9545,
+      "request_count": 4,
+      "error": null
+    },
+    {
+      "repeat": 1,
+      "case_id": "replay_duplicates",
+      "runbook_order": "sie",
+      "run_id": "838e396f2c68401aab90258380ae714d",
+      "status": "verified",
+      "verified": true,
+      "live_verified": true,
+      "diagnosis_ms": 20212.66,
+      "active_elapsed_ms": 35653.27,
+      "chat_prompt_tokens": 10594,
+      "request_count": 4,
+      "error": null
+    },
+    {
+      "repeat": 1,
+      "case_id": "replay_duplicates",
+      "runbook_order": "catalog",
+      "run_id": "1fb8c413cbf348f9a660ccb3f35e902d",
+      "status": "verified",
+      "verified": true,
+      "live_verified": true,
+      "diagnosis_ms": 21165.68,
+      "active_elapsed_ms": 36752.58,
+      "chat_prompt_tokens": 10528,
+      "request_count": 3,
+      "error": null
+    },
+    {
+      "repeat": 1,
+      "case_id": "late_arrival",
+      "runbook_order": "catalog",
+      "run_id": "0a42a5c6f74641929f544345f2253bde",
+      "status": "verified",
+      "verified": true,
+      "live_verified": true,
+      "diagnosis_ms": 14498.1,
+      "active_elapsed_ms": 29889.52,
+      "chat_prompt_tokens": 9901,
+      "request_count": 3,
+      "error": null
+    },
+    {
+      "repeat": 1,
+      "case_id": "late_arrival",
+      "runbook_order": "sie",
+      "run_id": "16e68fa124084c75820177e41f016dfe",
+      "status": "verified",
+      "verified": true,
+      "live_verified": true,
+      "diagnosis_ms": 16342.82,
+      "active_elapsed_ms": 30886.66,
+      "chat_prompt_tokens": 9938,
+      "request_count": 4,
+      "error": null
+    }
+  ],
+  "runs": [
+    {
+      "id": "4b8f293b97534ee097846df424566e42",
+      "case_id": "business_date",
+      "mode": "live",
+      "status": "verified",
+      "created_at": "2026-12-07T16:32:01.491461+00:00",
+      "elapsed_ms": 34580.72,
+      "baseline": {
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4377.17,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_4b8f293b9753_6bd121fc369d",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_4b8f293b9753_6bd121fc369d"
+        },
+        "verification": {
+          "passed": false,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": false,
+              "expected": 600,
+              "actual": {
+                "rows": 600,
+                "missing": 209,
+                "unexpected": 209
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": false,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 209,
+                "outside_window": 209,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": false,
+              "expected": 11111700,
+              "actual": 11064300
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": false,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "495d5a4eb5ab9329e0cb0ce8268b97f9423d88223414e998f00c4bb347681f11"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 600,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11064300,
+          "missing_ids": [
+            "ORD-1-0003",
+            "ORD-1-0004",
+            "ORD-1-0005",
+            "ORD-1-0006",
+            "ORD-1-0395",
+            "ORD-1-0396",
+            "ORD-1-0397",
+            "ORD-1-0398",
+            "ORD-1-0399",
+            "ORD-1-0400",
+            "ORD-1-0401",
+            "ORD-1-0402",
+            "ORD-1-0403",
+            "ORD-1-0404",
+            "ORD-1-0405",
+            "ORD-1-0406",
+            "ORD-1-0407",
+            "ORD-1-0408",
+            "ORD-1-0409",
+            "ORD-1-0410",
+            "ORD-1-0411",
+            "ORD-1-0412",
+            "ORD-1-0413",
+            "ORD-1-0414",
+            "ORD-1-0415",
+            "ORD-1-0416",
+            "ORD-1-0417",
+            "ORD-1-0418",
+            "ORD-1-0419",
+            "ORD-1-0420"
+          ],
+          "unexpected_ids": [
+            "ORD-2-0003",
+            "ORD-2-0004",
+            "ORD-2-0005",
+            "ORD-2-0006",
+            "ORD-2-0395",
+            "ORD-2-0396",
+            "ORD-2-0397",
+            "ORD-2-0398",
+            "ORD-2-0399",
+            "ORD-2-0400",
+            "ORD-2-0401",
+            "ORD-2-0402",
+            "ORD-2-0403",
+            "ORD-2-0404",
+            "ORD-2-0405",
+            "ORD-2-0406",
+            "ORD-2-0407",
+            "ORD-2-0408",
+            "ORD-2-0409",
+            "ORD-2-0410",
+            "ORD-2-0411",
+            "ORD-2-0412",
+            "ORD-2-0413",
+            "ORD-2-0414",
+            "ORD-2-0415",
+            "ORD-2-0416",
+            "ORD-2-0417",
+            "ORD-2-0418",
+            "ORD-2-0419",
+            "ORD-2-0420"
+          ],
+          "wrong_amount_ids": [],
+          "output_sha256": "3ca300bbcfb84794b0cc2ab9c6406c4ca72cd9068648b166da096a6329eeca90"
+        },
+        "input_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "current_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "green_but_wrong": true
+      },
+      "proposal": {
+        "changes": {
+          "business_timezone": "Asia/Seoul"
+        },
+        "reason": "Contract requires business_timezone=Asia/Seoul (+540 min) for target_business_date 2026-12-02, but config uses UTC. Output shows the resulting mis-bucketing: 600 rows landed in 2026-12-02 while boundary rows near 15:00 UTC (the Seoul midnight line) leaked into adjacent partitions (stray rows observed on 2026-12-01 and 2026-12-03). Source SHA equals baseline (no late data), so this is a config mismatch, not a stale-source issue. Per runbook rb_business_boundary, set business_timezone to the contract value and refresh only the requested partition via replace_partition. amount_column (net_amount) and load_strategy (replace_partition) already match the contract and are left unchanged.",
+        "evidence_ids": [
+          "source",
+          "config",
+          "contract",
+          "output",
+          "runbook:rb_business_boundary"
+        ],
+        "scope": {
+          "operation": "refresh_target_partition",
+          "business_date": "2026-12-02"
+        }
+      },
+      "evidence": [
+        {
+          "id": "source",
+          "title": "Inspect Source",
+          "data": {
+            "headers": [
+              "order_id",
+              "occurred_at",
+              "amount",
+              "net_amount"
+            ],
+            "row_count": 1800,
+            "current_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "baseline_input_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "examples": [
+              {
+                "order_id": "ORD-1-0000",
+                "occurred_at": "2026-12-01T00:00:00+00:00",
+                "amount": "14.99",
+                "net_amount": "10.00"
+              },
+              {
+                "order_id": "ORD-1-0002",
+                "occurred_at": "2026-12-01T14:59:59+00:00",
+                "amount": "173.37",
+                "net_amount": "168.38"
+              },
+              {
+                "order_id": "ORD-1-0003",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "252.56",
+                "net_amount": "247.57"
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "occurred_at": "2026-12-01T15:00:01+00:00",
+                "amount": "331.75",
+                "net_amount": "326.76"
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "occurred_at": "2026-12-01T23:59:59+00:00",
+                "amount": "140.13",
+                "net_amount": "135.14"
+              },
+              {
+                "order_id": "ORD-1-0150",
+                "occurred_at": "2026-12-01T05:42:30+00:00",
+                "amount": "343.49",
+                "net_amount": "338.50"
+              },
+              {
+                "order_id": "ORD-1-0300",
+                "occurred_at": "2026-12-01T11:25:00+00:00",
+                "amount": "321.99",
+                "net_amount": "317.00"
+              },
+              {
+                "order_id": "ORD-1-0450",
+                "occurred_at": "2026-12-01T17:07:30+00:00",
+                "amount": "300.49",
+                "net_amount": "295.50"
+              },
+              {
+                "order_id": "ORD-2-0000",
+                "occurred_at": "2026-12-02T00:00:00+00:00",
+                "amount": "278.99",
+                "net_amount": "274.00"
+              },
+              {
+                "order_id": "ORD-2-0002",
+                "occurred_at": "2026-12-02T14:59:59+00:00",
+                "amount": "87.37",
+                "net_amount": "82.38"
+              },
+              {
+                "order_id": "ORD-2-0003",
+                "occurred_at": "2026-12-02T15:00:00+00:00",
+                "amount": "166.56",
+                "net_amount": "161.57"
+              },
+              {
+                "order_id": "ORD-2-0004",
+                "occurred_at": "2026-12-02T15:00:01+00:00",
+                "amount": "245.75",
+                "net_amount": "240.76"
+              },
+              {
+                "order_id": "ORD-2-0006",
+                "occurred_at": "2026-12-02T23:59:59+00:00",
+                "amount": "54.13",
+                "net_amount": "49.14"
+              },
+              {
+                "order_id": "ORD-2-0150",
+                "occurred_at": "2026-12-02T05:42:30+00:00",
+                "amount": "257.49",
+                "net_amount": "252.50"
+              },
+              {
+                "order_id": "ORD-2-0300",
+                "occurred_at": "2026-12-02T11:25:00+00:00",
+                "amount": "235.99",
+                "net_amount": "231.00"
+              },
+              {
+                "order_id": "ORD-2-0450",
+                "occurred_at": "2026-12-02T17:07:30+00:00",
+                "amount": "214.49",
+                "net_amount": "209.50"
+              },
+              {
+                "order_id": "ORD-3-0000",
+                "occurred_at": "2026-12-03T00:00:00+00:00",
+                "amount": "192.99",
+                "net_amount": "188.00"
+              },
+              {
+                "order_id": "ORD-3-0002",
+                "occurred_at": "2026-12-03T14:59:59+00:00",
+                "amount": "351.37",
+                "net_amount": "346.38"
+              },
+              {
+                "order_id": "ORD-3-0003",
+                "occurred_at": "2026-12-03T15:00:00+00:00",
+                "amount": "80.56",
+                "net_amount": "75.57"
+              },
+              {
+                "order_id": "ORD-3-0004",
+                "occurred_at": "2026-12-03T15:00:01+00:00",
+                "amount": "159.75",
+                "net_amount": "154.76"
+              },
+              {
+                "order_id": "ORD-3-0006",
+                "occurred_at": "2026-12-03T23:59:59+00:00",
+                "amount": "318.13",
+                "net_amount": "313.14"
+              },
+              {
+                "order_id": "ORD-3-0150",
+                "occurred_at": "2026-12-03T05:42:30+00:00",
+                "amount": "171.49",
+                "net_amount": "166.50"
+              },
+              {
+                "order_id": "ORD-3-0300",
+                "occurred_at": "2026-12-03T11:25:00+00:00",
+                "amount": "149.99",
+                "net_amount": "145.00"
+              },
+              {
+                "order_id": "ORD-3-0450",
+                "occurred_at": "2026-12-03T17:07:30+00:00",
+                "amount": "128.49",
+                "net_amount": "123.50"
+              },
+              {
+                "order_id": "ORD-3-0597",
+                "occurred_at": "2026-12-03T22:43:09+00:00",
+                "amount": "219.42",
+                "net_amount": "214.43"
+              },
+              {
+                "order_id": "ORD-3-0598",
+                "occurred_at": "2026-12-03T22:45:26+00:00",
+                "amount": "298.61",
+                "net_amount": "293.62"
+              },
+              {
+                "order_id": "ORD-3-0599",
+                "occurred_at": "2026-12-03T22:47:43+00:00",
+                "amount": "27.80",
+                "net_amount": "22.81"
+              }
+            ],
+            "rows_by_source_timestamp_date": {
+              "2026-12-01": 600,
+              "2026-12-02": 600,
+              "2026-12-03": 600
+            }
+          }
+        },
+        {
+          "id": "config",
+          "title": "Inspect Config",
+          "data": {
+            "amount_column": "net_amount",
+            "business_timezone": "UTC",
+            "load_strategy": "replace_partition"
+          }
+        },
+        {
+          "id": "contract",
+          "title": "Inspect Contract",
+          "data": {
+            "version": 1,
+            "target_business_date": "2026-12-02",
+            "business_timezone": "Asia/Seoul",
+            "utc_offset_minutes": 540,
+            "timestamp_column": "occurred_at",
+            "id_column": "order_id",
+            "amount_column": "net_amount",
+            "load_strategy": "replace_partition",
+            "unique_key": [
+              "order_id",
+              "business_date"
+            ],
+            "currency": "USD",
+            "minor_units": 2,
+            "source_semantics": "net_amount is authoritative; legacy amount includes a fee",
+            "allowed_patch_values": {
+              "amount_column": [
+                "net_amount"
+              ],
+              "business_timezone": [
+                "Asia/Seoul"
+              ],
+              "load_strategy": [
+                "replace_partition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "output",
+          "title": "Inspect Output",
+          "data": {
+            "worker_execution": {
+              "returncode": 0,
+              "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+              "stderr": "",
+              "elapsed_ms": 4377.17,
+              "executor": "airflow",
+              "dag_id": "greenbutwrong_orders",
+              "dag_run_id": "gbw_4b8f293b9753_6bd121fc369d",
+              "dag_state": "success",
+              "task_states": {
+                "snapshot_source": "success",
+                "load_partition": "success",
+                "publish_report": "success"
+              },
+              "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_4b8f293b9753_6bd121fc369d"
+            },
+            "observed_partitions": [
+              {
+                "business_date": "2026-12-01",
+                "row_count": 2,
+                "unique_order_ids": 2,
+                "total_cents": 13134,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-02",
+                "row_count": 600,
+                "unique_order_ids": 600,
+                "total_cents": 11064300,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-03",
+                "row_count": 1,
+                "unique_order_ids": 1,
+                "total_cents": 34567,
+                "all_amounts_integer": true
+              }
+            ],
+            "duplicate_keys": [],
+            "sample_rows": [
+              [
+                "KEEP-PREV-1",
+                "2026-12-01",
+                12345
+              ],
+              [
+                "KEEP-PREV-2",
+                "2026-12-01",
+                789
+              ],
+              [
+                "KEEP-NEXT-1",
+                "2026-12-03",
+                34567
+              ],
+              [
+                "ORD-2-0000",
+                "2026-12-02",
+                27400
+              ],
+              [
+                "ORD-2-0001",
+                "2026-12-02",
+                35319
+              ],
+              [
+                "ORD-2-0002",
+                "2026-12-02",
+                8238
+              ],
+              [
+                "ORD-2-0003",
+                "2026-12-02",
+                16157
+              ],
+              [
+                "ORD-2-0004",
+                "2026-12-02",
+                24076
+              ],
+              [
+                "ORD-2-0592",
+                "2026-12-02",
+                25448
+              ],
+              [
+                "ORD-2-0593",
+                "2026-12-02",
+                33367
+              ],
+              [
+                "ORD-2-0594",
+                "2026-12-02",
+                6286
+              ],
+              [
+                "ORD-2-0595",
+                "2026-12-02",
+                14205
+              ],
+              [
+                "ORD-2-0596",
+                "2026-12-02",
+                22124
+              ],
+              [
+                "ORD-2-0597",
+                "2026-12-02",
+                30043
+              ],
+              [
+                "ORD-2-0598",
+                "2026-12-02",
+                2962
+              ],
+              [
+                "ORD-2-0599",
+                "2026-12-02",
+                10881
+              ]
+            ]
+          }
+        },
+        {
+          "id": "runbook:rb_business_boundary",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_business_boundary",
+            "text": "Business-date mismatch: compare timestamp boundaries with the contract. UTC midnight is not Asia/Seoul midnight. Set business_timezone to the contract value and refresh only the requested partition.",
+            "rank": 1,
+            "score": null
+          }
+        },
+        {
+          "id": "runbook:rb_retry_idempotence",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_retry_idempotence",
+            "text": "Duplicate order IDs after a retry indicate append loading. Set load_strategy to replace_partition to rebuild only the affected business date, then rerun twice and verify exact IDs, cents, and unchanged unrelated dates.",
+            "rank": 2,
+            "score": null
+          }
+        },
+        {
+          "id": "runbook:rb_late_source",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_late_source",
+            "text": "A task can finish successfully before late source rows arrive. If the current source contains valid target-date IDs missing from output while configuration matches the contract, propose an empty configuration patch and refresh the target partition using current source. Preserve the source and other dates.",
+            "rank": 3,
+            "score": null
+          }
+        }
+      ],
+      "trace": [
+        {
+          "at": "2026-12-07T16:32:06.288039+00:00",
+          "tool": "run_worker",
+          "summary": "baseline: worker exit 0",
+          "elapsed_ms": 4377.17,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:08.427768+00:00",
+          "tool": "inspect_source",
+          "summary": "Read source evidence",
+          "elapsed_ms": 6.13,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:08.428306+00:00",
+          "tool": "inspect_config",
+          "summary": "Read config evidence",
+          "elapsed_ms": 0.32,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:08.428605+00:00",
+          "tool": "inspect_contract",
+          "summary": "Read contract evidence",
+          "elapsed_ms": 0.28,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:08.467818+00:00",
+          "tool": "inspect_output",
+          "summary": "Read output evidence",
+          "elapsed_ms": 39.18,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:12.347445+00:00",
+          "tool": "retrieve_runbooks",
+          "summary": "Catalog-order top 3; explicit ablation, SIE reranking disabled; seven candidates, only three supplied to planner",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:27.139109+00:00",
+          "tool": "propose_patch",
+          "summary": "SIE proposed a validated bounded patch for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:27.217699+00:00",
+          "tool": "approval_gate",
+          "summary": "Exact proposed change and current source/config/database state frozen for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:31.670827+00:00",
+          "tool": "run_worker",
+          "summary": "approved_recovery: worker exit 0",
+          "elapsed_ms": 4294.31,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:35.979104+00:00",
+          "tool": "run_worker",
+          "summary": "idempotence_replay: worker exit 0",
+          "elapsed_ms": 4220.76,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:36.074890+00:00",
+          "tool": "verify",
+          "summary": "Exact rows, integer cents, business dates, unique keys, totals, preservation, and second-run idempotence passed",
+          "elapsed_ms": 0,
+          "status": "ok"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "row_ids",
+            "label": "Exact expected order IDs",
+            "passed": true,
+            "expected": 600,
+            "actual": {
+              "rows": 600,
+              "missing": 0,
+              "unexpected": 0
+            }
+          },
+          {
+            "id": "integer_cents",
+            "label": "Integer cents for every order",
+            "passed": true,
+            "expected": "exact integer cents",
+            "actual": {
+              "invalid_type": false,
+              "wrong_amounts": 0
+            }
+          },
+          {
+            "id": "business_dates",
+            "label": "Contract business-date boundary",
+            "passed": true,
+            "expected": "2026-12-02",
+            "actual": {
+              "missing": 0,
+              "outside_window": 0,
+              "escaped": 0
+            }
+          },
+          {
+            "id": "unique_keys",
+            "label": "Unique order and business date",
+            "passed": true,
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "id": "daily_total",
+            "label": "Exact daily revenue",
+            "passed": true,
+            "expected": 11111700,
+            "actual": 11111700
+          },
+          {
+            "id": "exact_rows",
+            "label": "Exact independent source-to-output match",
+            "passed": true,
+            "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+            "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+          },
+          {
+            "id": "source_unchanged",
+            "label": "Source preserved",
+            "passed": true,
+            "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+          },
+          {
+            "id": "unrelated_unchanged",
+            "label": "Unrelated partitions preserved",
+            "passed": true,
+            "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+            "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+          },
+          {
+            "id": "idempotence",
+            "label": "Second run preserves exact output",
+            "passed": true,
+            "expected": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+            "actual": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6"
+          }
+        ],
+        "expected_rows": 600,
+        "actual_rows": 600,
+        "source_rows": 1800,
+        "expected_total_cents": 11111700,
+        "actual_total_cents": 11111700,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "wrong_amount_ids": [],
+        "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4294.31,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_4b8f293b9753_b83164b9e75e",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_4b8f293b9753_b83164b9e75e"
+        },
+        "replay": {
+          "passed": true,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": true,
+              "expected": 600,
+              "actual": {
+                "rows": 600,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": true,
+              "expected": 11111700,
+              "actual": 11111700
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": true,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 600,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11111700,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+          "execution": {
+            "returncode": 0,
+            "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+            "stderr": "",
+            "elapsed_ms": 4220.76,
+            "executor": "airflow",
+            "dag_id": "greenbutwrong_orders",
+            "dag_run_id": "gbw_4b8f293b9753_6708f8675e76",
+            "dag_state": "success",
+            "task_states": {
+              "snapshot_source": "success",
+              "load_partition": "success",
+              "publish_report": "success"
+            },
+            "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_4b8f293b9753_6708f8675e76"
+          },
+          "idempotent": true
+        }
+      },
+      "metrics": {
+        "worker_runs": 3,
+        "worker_elapsed_ms": 12892.24,
+        "source_rows": 1800,
+        "baseline_failed_checks": 4,
+        "sie_requests": 3,
+        "sie_elapsed_ms": 20706.85,
+        "diagnosis_ms": 20781.06,
+        "verification_checks_passed": 9
+      },
+      "error": null,
+      "inference": {
+        "backend": "SIE",
+        "live_verified": true,
+        "runbook_order": "catalog",
+        "evaluation_variant": "catalog_ablation",
+        "endpoint_kind": "remote_https",
+        "request_timeout_seconds": 90.0,
+        "planner_budget_seconds": 450.0,
+        "requests": [
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 878,
+              "completion_tokens": 60,
+              "total_tokens": 938
+            },
+            "elapsed_ms": 2037.96
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4108,
+              "completion_tokens": 142,
+              "total_tokens": 4250
+            },
+            "elapsed_ms": 3879.35
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4536,
+              "completion_tokens": 645,
+              "total_tokens": 5181
+            },
+            "elapsed_ms": 14789.54
+          }
+        ]
+      }
+    },
+    {
+      "id": "50c4a1119ff549779a51bf12881fa85e",
+      "case_id": "business_date",
+      "mode": "live",
+      "status": "verified",
+      "created_at": "2026-12-07T16:32:36.082910+00:00",
+      "elapsed_ms": 41638.57,
+      "baseline": {
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4332.75,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_50c4a1119ff5_c5154cce671a",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_50c4a1119ff5_c5154cce671a"
+        },
+        "verification": {
+          "passed": false,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": false,
+              "expected": 600,
+              "actual": {
+                "rows": 600,
+                "missing": 209,
+                "unexpected": 209
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": false,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 209,
+                "outside_window": 209,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": false,
+              "expected": 11111700,
+              "actual": 11064300
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": false,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "495d5a4eb5ab9329e0cb0ce8268b97f9423d88223414e998f00c4bb347681f11"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 600,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11064300,
+          "missing_ids": [
+            "ORD-1-0003",
+            "ORD-1-0004",
+            "ORD-1-0005",
+            "ORD-1-0006",
+            "ORD-1-0395",
+            "ORD-1-0396",
+            "ORD-1-0397",
+            "ORD-1-0398",
+            "ORD-1-0399",
+            "ORD-1-0400",
+            "ORD-1-0401",
+            "ORD-1-0402",
+            "ORD-1-0403",
+            "ORD-1-0404",
+            "ORD-1-0405",
+            "ORD-1-0406",
+            "ORD-1-0407",
+            "ORD-1-0408",
+            "ORD-1-0409",
+            "ORD-1-0410",
+            "ORD-1-0411",
+            "ORD-1-0412",
+            "ORD-1-0413",
+            "ORD-1-0414",
+            "ORD-1-0415",
+            "ORD-1-0416",
+            "ORD-1-0417",
+            "ORD-1-0418",
+            "ORD-1-0419",
+            "ORD-1-0420"
+          ],
+          "unexpected_ids": [
+            "ORD-2-0003",
+            "ORD-2-0004",
+            "ORD-2-0005",
+            "ORD-2-0006",
+            "ORD-2-0395",
+            "ORD-2-0396",
+            "ORD-2-0397",
+            "ORD-2-0398",
+            "ORD-2-0399",
+            "ORD-2-0400",
+            "ORD-2-0401",
+            "ORD-2-0402",
+            "ORD-2-0403",
+            "ORD-2-0404",
+            "ORD-2-0405",
+            "ORD-2-0406",
+            "ORD-2-0407",
+            "ORD-2-0408",
+            "ORD-2-0409",
+            "ORD-2-0410",
+            "ORD-2-0411",
+            "ORD-2-0412",
+            "ORD-2-0413",
+            "ORD-2-0414",
+            "ORD-2-0415",
+            "ORD-2-0416",
+            "ORD-2-0417",
+            "ORD-2-0418",
+            "ORD-2-0419",
+            "ORD-2-0420"
+          ],
+          "wrong_amount_ids": [],
+          "output_sha256": "3ca300bbcfb84794b0cc2ab9c6406c4ca72cd9068648b166da096a6329eeca90"
+        },
+        "input_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "current_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "green_but_wrong": true
+      },
+      "proposal": {
+        "changes": {
+          "business_timezone": "Asia/Seoul"
+        },
+        "reason": "Contract requires business_timezone=Asia/Seoul (+540 min) on occurred_at for target_business_date 2026-12-02, but config uses UTC. Output partition 2026-12-02 contains exactly 600 rows = the full UTC day ORD-2-*, proving the loader bucketed by UTC instead of Seoul; source shows the 14:59:59/15:00:00 UTC boundary rows that must shift across the Seoul midnight. Source SHA equals baseline SHA, ruling out late-source; no duplicate keys, ruling out append-retry. Per runbook rb_business_boundary, set business_timezone to the contract value and refresh only the requested partition. amount_column (net_amount, authoritative per contract source_semantics) and load_strategy (replace_partition) already match the contract and its allowed_patch_values, so they are left unchanged. Scope: rebuild business_date=2026-12-02 via replace_partition from current source; do not modify 2026-12-01 or 2026-12-03 partitions.",
+        "evidence_ids": [
+          "source",
+          "config",
+          "contract",
+          "output",
+          "runbook:rb_business_boundary"
+        ],
+        "scope": {
+          "operation": "refresh_target_partition",
+          "business_date": "2026-12-02"
+        }
+      },
+      "evidence": [
+        {
+          "id": "source",
+          "title": "Inspect Source",
+          "data": {
+            "headers": [
+              "order_id",
+              "occurred_at",
+              "amount",
+              "net_amount"
+            ],
+            "row_count": 1800,
+            "current_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "baseline_input_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "examples": [
+              {
+                "order_id": "ORD-1-0000",
+                "occurred_at": "2026-12-01T00:00:00+00:00",
+                "amount": "14.99",
+                "net_amount": "10.00"
+              },
+              {
+                "order_id": "ORD-1-0002",
+                "occurred_at": "2026-12-01T14:59:59+00:00",
+                "amount": "173.37",
+                "net_amount": "168.38"
+              },
+              {
+                "order_id": "ORD-1-0003",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "252.56",
+                "net_amount": "247.57"
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "occurred_at": "2026-12-01T15:00:01+00:00",
+                "amount": "331.75",
+                "net_amount": "326.76"
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "occurred_at": "2026-12-01T23:59:59+00:00",
+                "amount": "140.13",
+                "net_amount": "135.14"
+              },
+              {
+                "order_id": "ORD-1-0150",
+                "occurred_at": "2026-12-01T05:42:30+00:00",
+                "amount": "343.49",
+                "net_amount": "338.50"
+              },
+              {
+                "order_id": "ORD-1-0300",
+                "occurred_at": "2026-12-01T11:25:00+00:00",
+                "amount": "321.99",
+                "net_amount": "317.00"
+              },
+              {
+                "order_id": "ORD-1-0450",
+                "occurred_at": "2026-12-01T17:07:30+00:00",
+                "amount": "300.49",
+                "net_amount": "295.50"
+              },
+              {
+                "order_id": "ORD-2-0000",
+                "occurred_at": "2026-12-02T00:00:00+00:00",
+                "amount": "278.99",
+                "net_amount": "274.00"
+              },
+              {
+                "order_id": "ORD-2-0002",
+                "occurred_at": "2026-12-02T14:59:59+00:00",
+                "amount": "87.37",
+                "net_amount": "82.38"
+              },
+              {
+                "order_id": "ORD-2-0003",
+                "occurred_at": "2026-12-02T15:00:00+00:00",
+                "amount": "166.56",
+                "net_amount": "161.57"
+              },
+              {
+                "order_id": "ORD-2-0004",
+                "occurred_at": "2026-12-02T15:00:01+00:00",
+                "amount": "245.75",
+                "net_amount": "240.76"
+              },
+              {
+                "order_id": "ORD-2-0006",
+                "occurred_at": "2026-12-02T23:59:59+00:00",
+                "amount": "54.13",
+                "net_amount": "49.14"
+              },
+              {
+                "order_id": "ORD-2-0150",
+                "occurred_at": "2026-12-02T05:42:30+00:00",
+                "amount": "257.49",
+                "net_amount": "252.50"
+              },
+              {
+                "order_id": "ORD-2-0300",
+                "occurred_at": "2026-12-02T11:25:00+00:00",
+                "amount": "235.99",
+                "net_amount": "231.00"
+              },
+              {
+                "order_id": "ORD-2-0450",
+                "occurred_at": "2026-12-02T17:07:30+00:00",
+                "amount": "214.49",
+                "net_amount": "209.50"
+              },
+              {
+                "order_id": "ORD-3-0000",
+                "occurred_at": "2026-12-03T00:00:00+00:00",
+                "amount": "192.99",
+                "net_amount": "188.00"
+              },
+              {
+                "order_id": "ORD-3-0002",
+                "occurred_at": "2026-12-03T14:59:59+00:00",
+                "amount": "351.37",
+                "net_amount": "346.38"
+              },
+              {
+                "order_id": "ORD-3-0003",
+                "occurred_at": "2026-12-03T15:00:00+00:00",
+                "amount": "80.56",
+                "net_amount": "75.57"
+              },
+              {
+                "order_id": "ORD-3-0004",
+                "occurred_at": "2026-12-03T15:00:01+00:00",
+                "amount": "159.75",
+                "net_amount": "154.76"
+              },
+              {
+                "order_id": "ORD-3-0006",
+                "occurred_at": "2026-12-03T23:59:59+00:00",
+                "amount": "318.13",
+                "net_amount": "313.14"
+              },
+              {
+                "order_id": "ORD-3-0150",
+                "occurred_at": "2026-12-03T05:42:30+00:00",
+                "amount": "171.49",
+                "net_amount": "166.50"
+              },
+              {
+                "order_id": "ORD-3-0300",
+                "occurred_at": "2026-12-03T11:25:00+00:00",
+                "amount": "149.99",
+                "net_amount": "145.00"
+              },
+              {
+                "order_id": "ORD-3-0450",
+                "occurred_at": "2026-12-03T17:07:30+00:00",
+                "amount": "128.49",
+                "net_amount": "123.50"
+              },
+              {
+                "order_id": "ORD-3-0597",
+                "occurred_at": "2026-12-03T22:43:09+00:00",
+                "amount": "219.42",
+                "net_amount": "214.43"
+              },
+              {
+                "order_id": "ORD-3-0598",
+                "occurred_at": "2026-12-03T22:45:26+00:00",
+                "amount": "298.61",
+                "net_amount": "293.62"
+              },
+              {
+                "order_id": "ORD-3-0599",
+                "occurred_at": "2026-12-03T22:47:43+00:00",
+                "amount": "27.80",
+                "net_amount": "22.81"
+              }
+            ],
+            "rows_by_source_timestamp_date": {
+              "2026-12-01": 600,
+              "2026-12-02": 600,
+              "2026-12-03": 600
+            }
+          }
+        },
+        {
+          "id": "config",
+          "title": "Inspect Config",
+          "data": {
+            "amount_column": "net_amount",
+            "business_timezone": "UTC",
+            "load_strategy": "replace_partition"
+          }
+        },
+        {
+          "id": "contract",
+          "title": "Inspect Contract",
+          "data": {
+            "version": 1,
+            "target_business_date": "2026-12-02",
+            "business_timezone": "Asia/Seoul",
+            "utc_offset_minutes": 540,
+            "timestamp_column": "occurred_at",
+            "id_column": "order_id",
+            "amount_column": "net_amount",
+            "load_strategy": "replace_partition",
+            "unique_key": [
+              "order_id",
+              "business_date"
+            ],
+            "currency": "USD",
+            "minor_units": 2,
+            "source_semantics": "net_amount is authoritative; legacy amount includes a fee",
+            "allowed_patch_values": {
+              "amount_column": [
+                "net_amount"
+              ],
+              "business_timezone": [
+                "Asia/Seoul"
+              ],
+              "load_strategy": [
+                "replace_partition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "output",
+          "title": "Inspect Output",
+          "data": {
+            "worker_execution": {
+              "returncode": 0,
+              "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+              "stderr": "",
+              "elapsed_ms": 4332.75,
+              "executor": "airflow",
+              "dag_id": "greenbutwrong_orders",
+              "dag_run_id": "gbw_50c4a1119ff5_c5154cce671a",
+              "dag_state": "success",
+              "task_states": {
+                "snapshot_source": "success",
+                "load_partition": "success",
+                "publish_report": "success"
+              },
+              "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_50c4a1119ff5_c5154cce671a"
+            },
+            "observed_partitions": [
+              {
+                "business_date": "2026-12-01",
+                "row_count": 2,
+                "unique_order_ids": 2,
+                "total_cents": 13134,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-02",
+                "row_count": 600,
+                "unique_order_ids": 600,
+                "total_cents": 11064300,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-03",
+                "row_count": 1,
+                "unique_order_ids": 1,
+                "total_cents": 34567,
+                "all_amounts_integer": true
+              }
+            ],
+            "duplicate_keys": [],
+            "sample_rows": [
+              [
+                "KEEP-PREV-1",
+                "2026-12-01",
+                12345
+              ],
+              [
+                "KEEP-PREV-2",
+                "2026-12-01",
+                789
+              ],
+              [
+                "KEEP-NEXT-1",
+                "2026-12-03",
+                34567
+              ],
+              [
+                "ORD-2-0000",
+                "2026-12-02",
+                27400
+              ],
+              [
+                "ORD-2-0001",
+                "2026-12-02",
+                35319
+              ],
+              [
+                "ORD-2-0002",
+                "2026-12-02",
+                8238
+              ],
+              [
+                "ORD-2-0003",
+                "2026-12-02",
+                16157
+              ],
+              [
+                "ORD-2-0004",
+                "2026-12-02",
+                24076
+              ],
+              [
+                "ORD-2-0592",
+                "2026-12-02",
+                25448
+              ],
+              [
+                "ORD-2-0593",
+                "2026-12-02",
+                33367
+              ],
+              [
+                "ORD-2-0594",
+                "2026-12-02",
+                6286
+              ],
+              [
+                "ORD-2-0595",
+                "2026-12-02",
+                14205
+              ],
+              [
+                "ORD-2-0596",
+                "2026-12-02",
+                22124
+              ],
+              [
+                "ORD-2-0597",
+                "2026-12-02",
+                30043
+              ],
+              [
+                "ORD-2-0598",
+                "2026-12-02",
+                2962
+              ],
+              [
+                "ORD-2-0599",
+                "2026-12-02",
+                10881
+              ]
+            ]
+          }
+        },
+        {
+          "id": "runbook:rb_business_boundary",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_business_boundary",
+            "text": "Business-date mismatch: compare timestamp boundaries with the contract. UTC midnight is not Asia/Seoul midnight. Set business_timezone to the contract value and refresh only the requested partition.",
+            "score": 0.9998705387115479,
+            "rank": 0
+          }
+        },
+        {
+          "id": "runbook:rb_late_source",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_late_source",
+            "text": "A task can finish successfully before late source rows arrive. If the current source contains valid target-date IDs missing from output while configuration matches the contract, propose an empty configuration patch and refresh the target partition using current source. Preserve the source and other dates.",
+            "score": 0.9544366002082825,
+            "rank": 1
+          }
+        },
+        {
+          "id": "runbook:rb_retry_idempotence",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_retry_idempotence",
+            "text": "Duplicate order IDs after a retry indicate append loading. Set load_strategy to replace_partition to rebuild only the affected business date, then rerun twice and verify exact IDs, cents, and unchanged unrelated dates.",
+            "score": 0.7106220126152039,
+            "rank": 2
+          }
+        }
+      ],
+      "trace": [
+        {
+          "at": "2026-12-07T16:32:40.573265+00:00",
+          "tool": "run_worker",
+          "summary": "baseline: worker exit 0",
+          "elapsed_ms": 4332.75,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:42.792322+00:00",
+          "tool": "inspect_source",
+          "summary": "Read source evidence",
+          "elapsed_ms": 5.14,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:42.792809+00:00",
+          "tool": "inspect_config",
+          "summary": "Read config evidence",
+          "elapsed_ms": 0.27,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:42.793079+00:00",
+          "tool": "inspect_contract",
+          "summary": "Read contract evidence",
+          "elapsed_ms": 0.25,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:42.829374+00:00",
+          "tool": "inspect_output",
+          "summary": "Read output evidence",
+          "elapsed_ms": 36.27,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:32:47.039125+00:00",
+          "tool": "retrieve_runbooks",
+          "summary": "SIE top 3 by returned rank; seven candidates, only three supplied to planner",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:07.777690+00:00",
+          "tool": "propose_patch",
+          "summary": "SIE proposed a validated bounded patch for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:07.882643+00:00",
+          "tool": "approval_gate",
+          "summary": "Exact proposed change and current source/config/database state frozen for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:13.348202+00:00",
+          "tool": "run_worker",
+          "summary": "approved_recovery: worker exit 0",
+          "elapsed_ms": 5304.68,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:17.648993+00:00",
+          "tool": "run_worker",
+          "summary": "idempotence_replay: worker exit 0",
+          "elapsed_ms": 4231.86,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:17.724020+00:00",
+          "tool": "verify",
+          "summary": "Exact rows, integer cents, business dates, unique keys, totals, preservation, and second-run idempotence passed",
+          "elapsed_ms": 0,
+          "status": "ok"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "row_ids",
+            "label": "Exact expected order IDs",
+            "passed": true,
+            "expected": 600,
+            "actual": {
+              "rows": 600,
+              "missing": 0,
+              "unexpected": 0
+            }
+          },
+          {
+            "id": "integer_cents",
+            "label": "Integer cents for every order",
+            "passed": true,
+            "expected": "exact integer cents",
+            "actual": {
+              "invalid_type": false,
+              "wrong_amounts": 0
+            }
+          },
+          {
+            "id": "business_dates",
+            "label": "Contract business-date boundary",
+            "passed": true,
+            "expected": "2026-12-02",
+            "actual": {
+              "missing": 0,
+              "outside_window": 0,
+              "escaped": 0
+            }
+          },
+          {
+            "id": "unique_keys",
+            "label": "Unique order and business date",
+            "passed": true,
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "id": "daily_total",
+            "label": "Exact daily revenue",
+            "passed": true,
+            "expected": 11111700,
+            "actual": 11111700
+          },
+          {
+            "id": "exact_rows",
+            "label": "Exact independent source-to-output match",
+            "passed": true,
+            "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+            "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+          },
+          {
+            "id": "source_unchanged",
+            "label": "Source preserved",
+            "passed": true,
+            "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+          },
+          {
+            "id": "unrelated_unchanged",
+            "label": "Unrelated partitions preserved",
+            "passed": true,
+            "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+            "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+          },
+          {
+            "id": "idempotence",
+            "label": "Second run preserves exact output",
+            "passed": true,
+            "expected": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+            "actual": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6"
+          }
+        ],
+        "expected_rows": 600,
+        "actual_rows": 600,
+        "source_rows": 1800,
+        "expected_total_cents": 11111700,
+        "actual_total_cents": 11111700,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "wrong_amount_ids": [],
+        "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 5304.68,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_50c4a1119ff5_d2d305d30797",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_50c4a1119ff5_d2d305d30797"
+        },
+        "replay": {
+          "passed": true,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": true,
+              "expected": 600,
+              "actual": {
+                "rows": 600,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": true,
+              "expected": 11111700,
+              "actual": 11111700
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": true,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 600,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11111700,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+          "execution": {
+            "returncode": 0,
+            "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+            "stderr": "",
+            "elapsed_ms": 4231.86,
+            "executor": "airflow",
+            "dag_id": "greenbutwrong_orders",
+            "dag_run_id": "gbw_50c4a1119ff5_28efb4b13850",
+            "dag_state": "success",
+            "task_states": {
+              "snapshot_source": "success",
+              "load_partition": "success",
+              "publish_report": "success"
+            },
+            "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_50c4a1119ff5_28efb4b13850"
+          },
+          "idempotent": true
+        }
+      },
+      "metrics": {
+        "worker_runs": 3,
+        "worker_elapsed_ms": 13869.29,
+        "source_rows": 1800,
+        "baseline_failed_checks": 4,
+        "sie_requests": 4,
+        "sie_elapsed_ms": 27054.31,
+        "diagnosis_ms": 27139.97,
+        "verification_checks_passed": 9
+      },
+      "error": null,
+      "inference": {
+        "backend": "SIE",
+        "live_verified": true,
+        "runbook_order": "sie",
+        "evaluation_variant": "sie_rerank",
+        "endpoint_kind": "remote_https",
+        "request_timeout_seconds": 90.0,
+        "planner_budget_seconds": 450.0,
+        "requests": [
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 878,
+              "completion_tokens": 60,
+              "total_tokens": 938
+            },
+            "elapsed_ms": 2108.15
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4104,
+              "completion_tokens": 126,
+              "total_tokens": 4230
+            },
+            "elapsed_ms": 3496.7
+          },
+          {
+            "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+            "model": "Qwen/Qwen3-Reranker-4B",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {},
+            "elapsed_ms": 712.72
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4563,
+              "completion_tokens": 912,
+              "total_tokens": 5475
+            },
+            "elapsed_ms": 20736.74
+          }
+        ]
+      }
+    },
+    {
+      "id": "838e396f2c68401aab90258380ae714d",
+      "case_id": "replay_duplicates",
+      "mode": "live",
+      "status": "verified",
+      "created_at": "2026-12-07T16:33:17.733688+00:00",
+      "elapsed_ms": 35653.27,
+      "baseline": {
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 5314.43,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_838e396f2c68_12b0d57f5996",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_838e396f2c68_12b0d57f5996"
+        },
+        "verification": {
+          "passed": false,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": false,
+              "expected": 600,
+              "actual": {
+                "rows": 631,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": false,
+              "expected": 0,
+              "actual": 31
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": false,
+              "expected": 11111700,
+              "actual": 11685946
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": false,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "70f2503cb5cc078ac1a91df342343c2386a1df70c06c001d6b9dda593b027a75"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 631,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11685946,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "fe7b4c30d9290eb47deb89afdc0ba3f36cc3a899142d33c1e3e1ad1e351ab379"
+        },
+        "input_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "current_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "green_but_wrong": true
+      },
+      "proposal": {
+        "changes": {
+          "load_strategy": "replace_partition"
+        },
+        "reason": "Config load_strategy=append conflicts with contract load_strategy=replace_partition. Output shows the 2026-12-02 partition has 631 rows / 600 unique order_ids with 15 duplicated (order_id, business_date) keys (ORD-1-0003..0006, ORD-1-0395..0405), violating the contract unique_key. Source SHA equals baseline (no late data), and amount_column/business_timezone already match the contract, so the minimal fix is to set load_strategy=replace_partition and refresh only the target business date 2026-12-02; unrelated partitions (2026-12-01, 2026-12-03) must remain unchanged. Per runbook rb_retry_idempotence, rebuild the affected partition idempotently and verify exact IDs/cents.",
+        "evidence_ids": [
+          "source",
+          "config",
+          "contract",
+          "output",
+          "runbook:rb_retry_idempotence"
+        ],
+        "scope": {
+          "operation": "refresh_target_partition",
+          "business_date": "2026-12-02"
+        }
+      },
+      "evidence": [
+        {
+          "id": "source",
+          "title": "Inspect Source",
+          "data": {
+            "headers": [
+              "order_id",
+              "occurred_at",
+              "amount",
+              "net_amount"
+            ],
+            "row_count": 1800,
+            "current_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "baseline_input_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "examples": [
+              {
+                "order_id": "ORD-1-0000",
+                "occurred_at": "2026-12-01T00:00:00+00:00",
+                "amount": "14.99",
+                "net_amount": "10.00"
+              },
+              {
+                "order_id": "ORD-1-0002",
+                "occurred_at": "2026-12-01T14:59:59+00:00",
+                "amount": "173.37",
+                "net_amount": "168.38"
+              },
+              {
+                "order_id": "ORD-1-0003",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "252.56",
+                "net_amount": "247.57"
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "occurred_at": "2026-12-01T15:00:01+00:00",
+                "amount": "331.75",
+                "net_amount": "326.76"
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "occurred_at": "2026-12-01T23:59:59+00:00",
+                "amount": "140.13",
+                "net_amount": "135.14"
+              },
+              {
+                "order_id": "ORD-1-0150",
+                "occurred_at": "2026-12-01T05:42:30+00:00",
+                "amount": "343.49",
+                "net_amount": "338.50"
+              },
+              {
+                "order_id": "ORD-1-0300",
+                "occurred_at": "2026-12-01T11:25:00+00:00",
+                "amount": "321.99",
+                "net_amount": "317.00"
+              },
+              {
+                "order_id": "ORD-1-0450",
+                "occurred_at": "2026-12-01T17:07:30+00:00",
+                "amount": "300.49",
+                "net_amount": "295.50"
+              },
+              {
+                "order_id": "ORD-2-0000",
+                "occurred_at": "2026-12-02T00:00:00+00:00",
+                "amount": "278.99",
+                "net_amount": "274.00"
+              },
+              {
+                "order_id": "ORD-2-0002",
+                "occurred_at": "2026-12-02T14:59:59+00:00",
+                "amount": "87.37",
+                "net_amount": "82.38"
+              },
+              {
+                "order_id": "ORD-2-0003",
+                "occurred_at": "2026-12-02T15:00:00+00:00",
+                "amount": "166.56",
+                "net_amount": "161.57"
+              },
+              {
+                "order_id": "ORD-2-0004",
+                "occurred_at": "2026-12-02T15:00:01+00:00",
+                "amount": "245.75",
+                "net_amount": "240.76"
+              },
+              {
+                "order_id": "ORD-2-0006",
+                "occurred_at": "2026-12-02T23:59:59+00:00",
+                "amount": "54.13",
+                "net_amount": "49.14"
+              },
+              {
+                "order_id": "ORD-2-0150",
+                "occurred_at": "2026-12-02T05:42:30+00:00",
+                "amount": "257.49",
+                "net_amount": "252.50"
+              },
+              {
+                "order_id": "ORD-2-0300",
+                "occurred_at": "2026-12-02T11:25:00+00:00",
+                "amount": "235.99",
+                "net_amount": "231.00"
+              },
+              {
+                "order_id": "ORD-2-0450",
+                "occurred_at": "2026-12-02T17:07:30+00:00",
+                "amount": "214.49",
+                "net_amount": "209.50"
+              },
+              {
+                "order_id": "ORD-3-0000",
+                "occurred_at": "2026-12-03T00:00:00+00:00",
+                "amount": "192.99",
+                "net_amount": "188.00"
+              },
+              {
+                "order_id": "ORD-3-0002",
+                "occurred_at": "2026-12-03T14:59:59+00:00",
+                "amount": "351.37",
+                "net_amount": "346.38"
+              },
+              {
+                "order_id": "ORD-3-0003",
+                "occurred_at": "2026-12-03T15:00:00+00:00",
+                "amount": "80.56",
+                "net_amount": "75.57"
+              },
+              {
+                "order_id": "ORD-3-0004",
+                "occurred_at": "2026-12-03T15:00:01+00:00",
+                "amount": "159.75",
+                "net_amount": "154.76"
+              },
+              {
+                "order_id": "ORD-3-0006",
+                "occurred_at": "2026-12-03T23:59:59+00:00",
+                "amount": "318.13",
+                "net_amount": "313.14"
+              },
+              {
+                "order_id": "ORD-3-0150",
+                "occurred_at": "2026-12-03T05:42:30+00:00",
+                "amount": "171.49",
+                "net_amount": "166.50"
+              },
+              {
+                "order_id": "ORD-3-0300",
+                "occurred_at": "2026-12-03T11:25:00+00:00",
+                "amount": "149.99",
+                "net_amount": "145.00"
+              },
+              {
+                "order_id": "ORD-3-0450",
+                "occurred_at": "2026-12-03T17:07:30+00:00",
+                "amount": "128.49",
+                "net_amount": "123.50"
+              },
+              {
+                "order_id": "ORD-3-0597",
+                "occurred_at": "2026-12-03T22:43:09+00:00",
+                "amount": "219.42",
+                "net_amount": "214.43"
+              },
+              {
+                "order_id": "ORD-3-0598",
+                "occurred_at": "2026-12-03T22:45:26+00:00",
+                "amount": "298.61",
+                "net_amount": "293.62"
+              },
+              {
+                "order_id": "ORD-3-0599",
+                "occurred_at": "2026-12-03T22:47:43+00:00",
+                "amount": "27.80",
+                "net_amount": "22.81"
+              }
+            ],
+            "rows_by_source_timestamp_date": {
+              "2026-12-01": 600,
+              "2026-12-02": 600,
+              "2026-12-03": 600
+            }
+          }
+        },
+        {
+          "id": "config",
+          "title": "Inspect Config",
+          "data": {
+            "amount_column": "net_amount",
+            "business_timezone": "Asia/Seoul",
+            "load_strategy": "append"
+          }
+        },
+        {
+          "id": "contract",
+          "title": "Inspect Contract",
+          "data": {
+            "version": 1,
+            "target_business_date": "2026-12-02",
+            "business_timezone": "Asia/Seoul",
+            "utc_offset_minutes": 540,
+            "timestamp_column": "occurred_at",
+            "id_column": "order_id",
+            "amount_column": "net_amount",
+            "load_strategy": "replace_partition",
+            "unique_key": [
+              "order_id",
+              "business_date"
+            ],
+            "currency": "USD",
+            "minor_units": 2,
+            "source_semantics": "net_amount is authoritative; legacy amount includes a fee",
+            "allowed_patch_values": {
+              "amount_column": [
+                "net_amount"
+              ],
+              "business_timezone": [
+                "Asia/Seoul"
+              ],
+              "load_strategy": [
+                "replace_partition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "output",
+          "title": "Inspect Output",
+          "data": {
+            "worker_execution": {
+              "returncode": 0,
+              "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+              "stderr": "",
+              "elapsed_ms": 5314.43,
+              "executor": "airflow",
+              "dag_id": "greenbutwrong_orders",
+              "dag_run_id": "gbw_838e396f2c68_12b0d57f5996",
+              "dag_state": "success",
+              "task_states": {
+                "snapshot_source": "success",
+                "load_partition": "success",
+                "publish_report": "success"
+              },
+              "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_838e396f2c68_12b0d57f5996"
+            },
+            "observed_partitions": [
+              {
+                "business_date": "2026-12-01",
+                "row_count": 2,
+                "unique_order_ids": 2,
+                "total_cents": 13134,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-02",
+                "row_count": 631,
+                "unique_order_ids": 600,
+                "total_cents": 11685946,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-03",
+                "row_count": 1,
+                "unique_order_ids": 1,
+                "total_cents": 34567,
+                "all_amounts_integer": true
+              }
+            ],
+            "duplicate_keys": [
+              {
+                "order_id": "ORD-1-0003",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0005",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0395",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0396",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0397",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0398",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0399",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0400",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0401",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0402",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0403",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0404",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0405",
+                "business_date": "2026-12-02",
+                "copies": 2
+              }
+            ],
+            "sample_rows": [
+              [
+                "KEEP-PREV-1",
+                "2026-12-01",
+                12345
+              ],
+              [
+                "KEEP-PREV-2",
+                "2026-12-01",
+                789
+              ],
+              [
+                "KEEP-NEXT-1",
+                "2026-12-03",
+                34567
+              ],
+              [
+                "ORD-1-0003",
+                "2026-12-02",
+                24757
+              ],
+              [
+                "ORD-1-0004",
+                "2026-12-02",
+                32676
+              ],
+              [
+                "ORD-1-0005",
+                "2026-12-02",
+                5595
+              ],
+              [
+                "ORD-1-0006",
+                "2026-12-02",
+                13514
+              ],
+              [
+                "ORD-1-0395",
+                "2026-12-02",
+                14005
+              ],
+              [
+                "ORD-2-0387",
+                "2026-12-02",
+                12053
+              ],
+              [
+                "ORD-2-0388",
+                "2026-12-02",
+                19972
+              ],
+              [
+                "ORD-2-0389",
+                "2026-12-02",
+                27891
+              ],
+              [
+                "ORD-2-0390",
+                "2026-12-02",
+                35810
+              ],
+              [
+                "ORD-2-0391",
+                "2026-12-02",
+                8729
+              ],
+              [
+                "ORD-2-0392",
+                "2026-12-02",
+                16648
+              ],
+              [
+                "ORD-2-0393",
+                "2026-12-02",
+                24567
+              ],
+              [
+                "ORD-2-0394",
+                "2026-12-02",
+                32486
+              ]
+            ]
+          }
+        },
+        {
+          "id": "runbook:rb_retry_idempotence",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_retry_idempotence",
+            "text": "Duplicate order IDs after a retry indicate append loading. Set load_strategy to replace_partition to rebuild only the affected business date, then rerun twice and verify exact IDs, cents, and unchanged unrelated dates.",
+            "score": 0.9996998310089111,
+            "rank": 0
+          }
+        },
+        {
+          "id": "runbook:rb_business_boundary",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_business_boundary",
+            "text": "Business-date mismatch: compare timestamp boundaries with the contract. UTC midnight is not Asia/Seoul midnight. Set business_timezone to the contract value and refresh only the requested partition.",
+            "score": 0.9955917000770569,
+            "rank": 1
+          }
+        },
+        {
+          "id": "runbook:rb_late_source",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_late_source",
+            "text": "A task can finish successfully before late source rows arrive. If the current source contains valid target-date IDs missing from output while configuration matches the contract, propose an empty configuration patch and refresh the target partition using current source. Preserve the source and other dates.",
+            "score": 0.9631671905517578,
+            "rank": 2
+          }
+        }
+      ],
+      "trace": [
+        {
+          "at": "2026-12-07T16:33:23.239624+00:00",
+          "tool": "run_worker",
+          "summary": "baseline: worker exit 0",
+          "elapsed_ms": 5314.43,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:25.385528+00:00",
+          "tool": "inspect_source",
+          "summary": "Read source evidence",
+          "elapsed_ms": 5.74,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:25.386302+00:00",
+          "tool": "inspect_config",
+          "summary": "Read config evidence",
+          "elapsed_ms": 0.42,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:25.386682+00:00",
+          "tool": "inspect_contract",
+          "summary": "Read contract evidence",
+          "elapsed_ms": 0.35,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:25.425349+00:00",
+          "tool": "inspect_output",
+          "summary": "Read output evidence",
+          "elapsed_ms": 38.59,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:28.626680+00:00",
+          "tool": "retrieve_runbooks",
+          "summary": "SIE top 3 by returned rank; seven candidates, only three supplied to planner",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:43.541408+00:00",
+          "tool": "propose_patch",
+          "summary": "SIE proposed a validated bounded patch for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:43.611167+00:00",
+          "tool": "approval_gate",
+          "summary": "Exact proposed change and current source/config/database state frozen for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:47.917807+00:00",
+          "tool": "run_worker",
+          "summary": "approved_recovery: worker exit 0",
+          "elapsed_ms": 4182.62,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:53.300922+00:00",
+          "tool": "run_worker",
+          "summary": "idempotence_replay: worker exit 0",
+          "elapsed_ms": 5309.38,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:33:53.387143+00:00",
+          "tool": "verify",
+          "summary": "Exact rows, integer cents, business dates, unique keys, totals, preservation, and second-run idempotence passed",
+          "elapsed_ms": 0,
+          "status": "ok"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "row_ids",
+            "label": "Exact expected order IDs",
+            "passed": true,
+            "expected": 600,
+            "actual": {
+              "rows": 600,
+              "missing": 0,
+              "unexpected": 0
+            }
+          },
+          {
+            "id": "integer_cents",
+            "label": "Integer cents for every order",
+            "passed": true,
+            "expected": "exact integer cents",
+            "actual": {
+              "invalid_type": false,
+              "wrong_amounts": 0
+            }
+          },
+          {
+            "id": "business_dates",
+            "label": "Contract business-date boundary",
+            "passed": true,
+            "expected": "2026-12-02",
+            "actual": {
+              "missing": 0,
+              "outside_window": 0,
+              "escaped": 0
+            }
+          },
+          {
+            "id": "unique_keys",
+            "label": "Unique order and business date",
+            "passed": true,
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "id": "daily_total",
+            "label": "Exact daily revenue",
+            "passed": true,
+            "expected": 11111700,
+            "actual": 11111700
+          },
+          {
+            "id": "exact_rows",
+            "label": "Exact independent source-to-output match",
+            "passed": true,
+            "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+            "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+          },
+          {
+            "id": "source_unchanged",
+            "label": "Source preserved",
+            "passed": true,
+            "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+          },
+          {
+            "id": "unrelated_unchanged",
+            "label": "Unrelated partitions preserved",
+            "passed": true,
+            "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+            "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+          },
+          {
+            "id": "idempotence",
+            "label": "Second run preserves exact output",
+            "passed": true,
+            "expected": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+            "actual": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6"
+          }
+        ],
+        "expected_rows": 600,
+        "actual_rows": 600,
+        "source_rows": 1800,
+        "expected_total_cents": 11111700,
+        "actual_total_cents": 11111700,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "wrong_amount_ids": [],
+        "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4182.62,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_838e396f2c68_97da845f0672",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_838e396f2c68_97da845f0672"
+        },
+        "replay": {
+          "passed": true,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": true,
+              "expected": 600,
+              "actual": {
+                "rows": 600,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": true,
+              "expected": 11111700,
+              "actual": 11111700
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": true,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 600,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11111700,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+          "execution": {
+            "returncode": 0,
+            "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+            "stderr": "",
+            "elapsed_ms": 5309.38,
+            "executor": "airflow",
+            "dag_id": "greenbutwrong_orders",
+            "dag_run_id": "gbw_838e396f2c68_428372479ba6",
+            "dag_state": "success",
+            "task_states": {
+              "snapshot_source": "success",
+              "load_partition": "success",
+              "publish_report": "success"
+            },
+            "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_838e396f2c68_428372479ba6"
+          },
+          "idempotent": true
+        }
+      },
+      "metrics": {
+        "worker_runs": 3,
+        "worker_elapsed_ms": 14806.43,
+        "source_rows": 1800,
+        "baseline_failed_checks": 4,
+        "sie_requests": 4,
+        "sie_elapsed_ms": 20135.43,
+        "diagnosis_ms": 20212.66,
+        "verification_checks_passed": 9
+      },
+      "error": null,
+      "inference": {
+        "backend": "SIE",
+        "live_verified": true,
+        "runbook_order": "sie",
+        "evaluation_variant": "sie_rerank",
+        "endpoint_kind": "remote_https",
+        "request_timeout_seconds": 90.0,
+        "planner_budget_seconds": 450.0,
+        "requests": [
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 878,
+              "completion_tokens": 60,
+              "total_tokens": 938
+            },
+            "elapsed_ms": 2021.26
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4654,
+              "completion_tokens": 75,
+              "total_tokens": 4729
+            },
+            "elapsed_ms": 2442.29
+          },
+          {
+            "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+            "model": "Qwen/Qwen3-Reranker-4B",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {},
+            "elapsed_ms": 758.71
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 5062,
+              "completion_tokens": 651,
+              "total_tokens": 5713
+            },
+            "elapsed_ms": 14913.17
+          }
+        ]
+      }
+    },
+    {
+      "id": "1fb8c413cbf348f9a660ccb3f35e902d",
+      "case_id": "replay_duplicates",
+      "mode": "live",
+      "status": "verified",
+      "created_at": "2026-12-07T16:33:53.398477+00:00",
+      "elapsed_ms": 36752.58,
+      "baseline": {
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 5296.36,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_1fb8c413cbf3_eb9e06ac9646",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_1fb8c413cbf3_eb9e06ac9646"
+        },
+        "verification": {
+          "passed": false,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": false,
+              "expected": 600,
+              "actual": {
+                "rows": 631,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": false,
+              "expected": 0,
+              "actual": 31
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": false,
+              "expected": 11111700,
+              "actual": 11685946
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": false,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "70f2503cb5cc078ac1a91df342343c2386a1df70c06c001d6b9dda593b027a75"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 631,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11685946,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "fe7b4c30d9290eb47deb89afdc0ba3f36cc3a899142d33c1e3e1ad1e351ab379"
+        },
+        "input_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "current_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "green_but_wrong": true
+      },
+      "proposal": {
+        "changes": {
+          "load_strategy": "replace_partition"
+        },
+        "reason": "Contract requires load_strategy=replace_partition with unique_key [order_id, business_date], but config uses append. Output for target_business_date 2026-12-02 shows row_count=631 vs unique_order_ids=600 with 15 explicit duplicate keys (copies=2), the canonical append-after-retry signature described by runbook rb_retry_idempotence. Source is not stale (current_sha256 == baseline_input_sha256), so no empty-patch refresh applies; amount_column (net_amount) and business_timezone (Asia/Seoul) already match the contract and need no change. Minimal fix: set load_strategy to replace_partition and refresh only the 2026-12-02 partition, preserving unrelated dates 2026-12-01 and 2026-12-03.",
+        "evidence_ids": [
+          "source",
+          "config",
+          "contract",
+          "output",
+          "runbook:rb_retry_idempotence"
+        ],
+        "scope": {
+          "operation": "refresh_target_partition",
+          "business_date": "2026-12-02"
+        }
+      },
+      "evidence": [
+        {
+          "id": "source",
+          "title": "Inspect Source",
+          "data": {
+            "headers": [
+              "order_id",
+              "occurred_at",
+              "amount",
+              "net_amount"
+            ],
+            "row_count": 1800,
+            "current_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "baseline_input_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "examples": [
+              {
+                "order_id": "ORD-1-0000",
+                "occurred_at": "2026-12-01T00:00:00+00:00",
+                "amount": "14.99",
+                "net_amount": "10.00"
+              },
+              {
+                "order_id": "ORD-1-0002",
+                "occurred_at": "2026-12-01T14:59:59+00:00",
+                "amount": "173.37",
+                "net_amount": "168.38"
+              },
+              {
+                "order_id": "ORD-1-0003",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "252.56",
+                "net_amount": "247.57"
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "occurred_at": "2026-12-01T15:00:01+00:00",
+                "amount": "331.75",
+                "net_amount": "326.76"
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "occurred_at": "2026-12-01T23:59:59+00:00",
+                "amount": "140.13",
+                "net_amount": "135.14"
+              },
+              {
+                "order_id": "ORD-1-0150",
+                "occurred_at": "2026-12-01T05:42:30+00:00",
+                "amount": "343.49",
+                "net_amount": "338.50"
+              },
+              {
+                "order_id": "ORD-1-0300",
+                "occurred_at": "2026-12-01T11:25:00+00:00",
+                "amount": "321.99",
+                "net_amount": "317.00"
+              },
+              {
+                "order_id": "ORD-1-0450",
+                "occurred_at": "2026-12-01T17:07:30+00:00",
+                "amount": "300.49",
+                "net_amount": "295.50"
+              },
+              {
+                "order_id": "ORD-2-0000",
+                "occurred_at": "2026-12-02T00:00:00+00:00",
+                "amount": "278.99",
+                "net_amount": "274.00"
+              },
+              {
+                "order_id": "ORD-2-0002",
+                "occurred_at": "2026-12-02T14:59:59+00:00",
+                "amount": "87.37",
+                "net_amount": "82.38"
+              },
+              {
+                "order_id": "ORD-2-0003",
+                "occurred_at": "2026-12-02T15:00:00+00:00",
+                "amount": "166.56",
+                "net_amount": "161.57"
+              },
+              {
+                "order_id": "ORD-2-0004",
+                "occurred_at": "2026-12-02T15:00:01+00:00",
+                "amount": "245.75",
+                "net_amount": "240.76"
+              },
+              {
+                "order_id": "ORD-2-0006",
+                "occurred_at": "2026-12-02T23:59:59+00:00",
+                "amount": "54.13",
+                "net_amount": "49.14"
+              },
+              {
+                "order_id": "ORD-2-0150",
+                "occurred_at": "2026-12-02T05:42:30+00:00",
+                "amount": "257.49",
+                "net_amount": "252.50"
+              },
+              {
+                "order_id": "ORD-2-0300",
+                "occurred_at": "2026-12-02T11:25:00+00:00",
+                "amount": "235.99",
+                "net_amount": "231.00"
+              },
+              {
+                "order_id": "ORD-2-0450",
+                "occurred_at": "2026-12-02T17:07:30+00:00",
+                "amount": "214.49",
+                "net_amount": "209.50"
+              },
+              {
+                "order_id": "ORD-3-0000",
+                "occurred_at": "2026-12-03T00:00:00+00:00",
+                "amount": "192.99",
+                "net_amount": "188.00"
+              },
+              {
+                "order_id": "ORD-3-0002",
+                "occurred_at": "2026-12-03T14:59:59+00:00",
+                "amount": "351.37",
+                "net_amount": "346.38"
+              },
+              {
+                "order_id": "ORD-3-0003",
+                "occurred_at": "2026-12-03T15:00:00+00:00",
+                "amount": "80.56",
+                "net_amount": "75.57"
+              },
+              {
+                "order_id": "ORD-3-0004",
+                "occurred_at": "2026-12-03T15:00:01+00:00",
+                "amount": "159.75",
+                "net_amount": "154.76"
+              },
+              {
+                "order_id": "ORD-3-0006",
+                "occurred_at": "2026-12-03T23:59:59+00:00",
+                "amount": "318.13",
+                "net_amount": "313.14"
+              },
+              {
+                "order_id": "ORD-3-0150",
+                "occurred_at": "2026-12-03T05:42:30+00:00",
+                "amount": "171.49",
+                "net_amount": "166.50"
+              },
+              {
+                "order_id": "ORD-3-0300",
+                "occurred_at": "2026-12-03T11:25:00+00:00",
+                "amount": "149.99",
+                "net_amount": "145.00"
+              },
+              {
+                "order_id": "ORD-3-0450",
+                "occurred_at": "2026-12-03T17:07:30+00:00",
+                "amount": "128.49",
+                "net_amount": "123.50"
+              },
+              {
+                "order_id": "ORD-3-0597",
+                "occurred_at": "2026-12-03T22:43:09+00:00",
+                "amount": "219.42",
+                "net_amount": "214.43"
+              },
+              {
+                "order_id": "ORD-3-0598",
+                "occurred_at": "2026-12-03T22:45:26+00:00",
+                "amount": "298.61",
+                "net_amount": "293.62"
+              },
+              {
+                "order_id": "ORD-3-0599",
+                "occurred_at": "2026-12-03T22:47:43+00:00",
+                "amount": "27.80",
+                "net_amount": "22.81"
+              }
+            ],
+            "rows_by_source_timestamp_date": {
+              "2026-12-01": 600,
+              "2026-12-02": 600,
+              "2026-12-03": 600
+            }
+          }
+        },
+        {
+          "id": "config",
+          "title": "Inspect Config",
+          "data": {
+            "amount_column": "net_amount",
+            "business_timezone": "Asia/Seoul",
+            "load_strategy": "append"
+          }
+        },
+        {
+          "id": "contract",
+          "title": "Inspect Contract",
+          "data": {
+            "version": 1,
+            "target_business_date": "2026-12-02",
+            "business_timezone": "Asia/Seoul",
+            "utc_offset_minutes": 540,
+            "timestamp_column": "occurred_at",
+            "id_column": "order_id",
+            "amount_column": "net_amount",
+            "load_strategy": "replace_partition",
+            "unique_key": [
+              "order_id",
+              "business_date"
+            ],
+            "currency": "USD",
+            "minor_units": 2,
+            "source_semantics": "net_amount is authoritative; legacy amount includes a fee",
+            "allowed_patch_values": {
+              "amount_column": [
+                "net_amount"
+              ],
+              "business_timezone": [
+                "Asia/Seoul"
+              ],
+              "load_strategy": [
+                "replace_partition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "output",
+          "title": "Inspect Output",
+          "data": {
+            "worker_execution": {
+              "returncode": 0,
+              "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+              "stderr": "",
+              "elapsed_ms": 5296.36,
+              "executor": "airflow",
+              "dag_id": "greenbutwrong_orders",
+              "dag_run_id": "gbw_1fb8c413cbf3_eb9e06ac9646",
+              "dag_state": "success",
+              "task_states": {
+                "snapshot_source": "success",
+                "load_partition": "success",
+                "publish_report": "success"
+              },
+              "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_1fb8c413cbf3_eb9e06ac9646"
+            },
+            "observed_partitions": [
+              {
+                "business_date": "2026-12-01",
+                "row_count": 2,
+                "unique_order_ids": 2,
+                "total_cents": 13134,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-02",
+                "row_count": 631,
+                "unique_order_ids": 600,
+                "total_cents": 11685946,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-03",
+                "row_count": 1,
+                "unique_order_ids": 1,
+                "total_cents": 34567,
+                "all_amounts_integer": true
+              }
+            ],
+            "duplicate_keys": [
+              {
+                "order_id": "ORD-1-0003",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0005",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0395",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0396",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0397",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0398",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0399",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0400",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0401",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0402",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0403",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0404",
+                "business_date": "2026-12-02",
+                "copies": 2
+              },
+              {
+                "order_id": "ORD-1-0405",
+                "business_date": "2026-12-02",
+                "copies": 2
+              }
+            ],
+            "sample_rows": [
+              [
+                "KEEP-PREV-1",
+                "2026-12-01",
+                12345
+              ],
+              [
+                "KEEP-PREV-2",
+                "2026-12-01",
+                789
+              ],
+              [
+                "KEEP-NEXT-1",
+                "2026-12-03",
+                34567
+              ],
+              [
+                "ORD-1-0003",
+                "2026-12-02",
+                24757
+              ],
+              [
+                "ORD-1-0004",
+                "2026-12-02",
+                32676
+              ],
+              [
+                "ORD-1-0005",
+                "2026-12-02",
+                5595
+              ],
+              [
+                "ORD-1-0006",
+                "2026-12-02",
+                13514
+              ],
+              [
+                "ORD-1-0395",
+                "2026-12-02",
+                14005
+              ],
+              [
+                "ORD-2-0387",
+                "2026-12-02",
+                12053
+              ],
+              [
+                "ORD-2-0388",
+                "2026-12-02",
+                19972
+              ],
+              [
+                "ORD-2-0389",
+                "2026-12-02",
+                27891
+              ],
+              [
+                "ORD-2-0390",
+                "2026-12-02",
+                35810
+              ],
+              [
+                "ORD-2-0391",
+                "2026-12-02",
+                8729
+              ],
+              [
+                "ORD-2-0392",
+                "2026-12-02",
+                16648
+              ],
+              [
+                "ORD-2-0393",
+                "2026-12-02",
+                24567
+              ],
+              [
+                "ORD-2-0394",
+                "2026-12-02",
+                32486
+              ]
+            ]
+          }
+        },
+        {
+          "id": "runbook:rb_business_boundary",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_business_boundary",
+            "text": "Business-date mismatch: compare timestamp boundaries with the contract. UTC midnight is not Asia/Seoul midnight. Set business_timezone to the contract value and refresh only the requested partition.",
+            "rank": 1,
+            "score": null
+          }
+        },
+        {
+          "id": "runbook:rb_retry_idempotence",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_retry_idempotence",
+            "text": "Duplicate order IDs after a retry indicate append loading. Set load_strategy to replace_partition to rebuild only the affected business date, then rerun twice and verify exact IDs, cents, and unchanged unrelated dates.",
+            "rank": 2,
+            "score": null
+          }
+        },
+        {
+          "id": "runbook:rb_late_source",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_late_source",
+            "text": "A task can finish successfully before late source rows arrive. If the current source contains valid target-date IDs missing from output while configuration matches the contract, propose an empty configuration patch and refresh the target partition using current source. Preserve the source and other dates.",
+            "rank": 3,
+            "score": null
+          }
+        }
+      ],
+      "trace": [
+        {
+          "at": "2026-12-07T16:33:58.873407+00:00",
+          "tool": "run_worker",
+          "summary": "baseline: worker exit 0",
+          "elapsed_ms": 5296.36,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:00.981318+00:00",
+          "tool": "inspect_source",
+          "summary": "Read source evidence",
+          "elapsed_ms": 5.91,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:00.982641+00:00",
+          "tool": "inspect_config",
+          "summary": "Read config evidence",
+          "elapsed_ms": 0.73,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:00.983064+00:00",
+          "tool": "inspect_contract",
+          "summary": "Read contract evidence",
+          "elapsed_ms": 0.38,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:01.009466+00:00",
+          "tool": "inspect_output",
+          "summary": "Read output evidence",
+          "elapsed_ms": 26.36,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:03.362023+00:00",
+          "tool": "retrieve_runbooks",
+          "summary": "Catalog-order top 3; explicit ablation, SIE reranking disabled; seven candidates, only three supplied to planner",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:20.099941+00:00",
+          "tool": "propose_patch",
+          "summary": "SIE proposed a validated bounded patch for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:20.186375+00:00",
+          "tool": "approval_gate",
+          "summary": "Exact proposed change and current source/config/database state frozen for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:24.619899+00:00",
+          "tool": "run_worker",
+          "summary": "approved_recovery: worker exit 0",
+          "elapsed_ms": 4291.06,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:30.068553+00:00",
+          "tool": "run_worker",
+          "summary": "idempotence_replay: worker exit 0",
+          "elapsed_ms": 5346.5,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:30.150726+00:00",
+          "tool": "verify",
+          "summary": "Exact rows, integer cents, business dates, unique keys, totals, preservation, and second-run idempotence passed",
+          "elapsed_ms": 0,
+          "status": "ok"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "row_ids",
+            "label": "Exact expected order IDs",
+            "passed": true,
+            "expected": 600,
+            "actual": {
+              "rows": 600,
+              "missing": 0,
+              "unexpected": 0
+            }
+          },
+          {
+            "id": "integer_cents",
+            "label": "Integer cents for every order",
+            "passed": true,
+            "expected": "exact integer cents",
+            "actual": {
+              "invalid_type": false,
+              "wrong_amounts": 0
+            }
+          },
+          {
+            "id": "business_dates",
+            "label": "Contract business-date boundary",
+            "passed": true,
+            "expected": "2026-12-02",
+            "actual": {
+              "missing": 0,
+              "outside_window": 0,
+              "escaped": 0
+            }
+          },
+          {
+            "id": "unique_keys",
+            "label": "Unique order and business date",
+            "passed": true,
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "id": "daily_total",
+            "label": "Exact daily revenue",
+            "passed": true,
+            "expected": 11111700,
+            "actual": 11111700
+          },
+          {
+            "id": "exact_rows",
+            "label": "Exact independent source-to-output match",
+            "passed": true,
+            "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+            "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+          },
+          {
+            "id": "source_unchanged",
+            "label": "Source preserved",
+            "passed": true,
+            "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+          },
+          {
+            "id": "unrelated_unchanged",
+            "label": "Unrelated partitions preserved",
+            "passed": true,
+            "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+            "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+          },
+          {
+            "id": "idempotence",
+            "label": "Second run preserves exact output",
+            "passed": true,
+            "expected": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+            "actual": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6"
+          }
+        ],
+        "expected_rows": 600,
+        "actual_rows": 600,
+        "source_rows": 1800,
+        "expected_total_cents": 11111700,
+        "actual_total_cents": 11111700,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "wrong_amount_ids": [],
+        "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4291.06,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_1fb8c413cbf3_5fb35226cf80",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_1fb8c413cbf3_5fb35226cf80"
+        },
+        "replay": {
+          "passed": true,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": true,
+              "expected": 600,
+              "actual": {
+                "rows": 600,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": true,
+              "expected": 11111700,
+              "actual": 11111700
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": true,
+              "expected": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e",
+              "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+              "actual": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 600,
+          "actual_rows": 600,
+          "source_rows": 1800,
+          "expected_total_cents": 11111700,
+          "actual_total_cents": 11111700,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6",
+          "execution": {
+            "returncode": 0,
+            "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+            "stderr": "",
+            "elapsed_ms": 5346.5,
+            "executor": "airflow",
+            "dag_id": "greenbutwrong_orders",
+            "dag_run_id": "gbw_1fb8c413cbf3_c61ae2bd2b1d",
+            "dag_state": "success",
+            "task_states": {
+              "snapshot_source": "success",
+              "load_partition": "success",
+              "publish_report": "success"
+            },
+            "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_1fb8c413cbf3_c61ae2bd2b1d"
+          },
+          "idempotent": true
+        }
+      },
+      "metrics": {
+        "worker_runs": 3,
+        "worker_elapsed_ms": 14933.92,
+        "source_rows": 1800,
+        "baseline_failed_checks": 4,
+        "sie_requests": 3,
+        "sie_elapsed_ms": 21104.0,
+        "diagnosis_ms": 21165.68,
+        "verification_checks_passed": 9
+      },
+      "error": null,
+      "inference": {
+        "backend": "SIE",
+        "live_verified": true,
+        "runbook_order": "catalog",
+        "evaluation_variant": "catalog_ablation",
+        "endpoint_kind": "remote_https",
+        "request_timeout_seconds": 90.0,
+        "planner_budget_seconds": 450.0,
+        "requests": [
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 878,
+              "completion_tokens": 60,
+              "total_tokens": 938
+            },
+            "elapsed_ms": 2015.79
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4646,
+              "completion_tokens": 72,
+              "total_tokens": 4718
+            },
+            "elapsed_ms": 2352.26
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 5004,
+              "completion_tokens": 741,
+              "total_tokens": 5745
+            },
+            "elapsed_ms": 16735.95
+          }
+        ]
+      }
+    },
+    {
+      "id": "0a42a5c6f74641929f544345f2253bde",
+      "case_id": "late_arrival",
+      "mode": "live",
+      "status": "verified",
+      "created_at": "2026-12-07T16:34:30.159198+00:00",
+      "elapsed_ms": 29889.52,
+      "baseline": {
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 5254.66,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_0a42a5c6f746_09562c3a0c55",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_0a42a5c6f746_09562c3a0c55"
+        },
+        "verification": {
+          "passed": false,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": false,
+              "expected": 624,
+              "actual": {
+                "rows": 600,
+                "missing": 24,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": false,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 24,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": false,
+              "expected": 11189088,
+              "actual": 11111700
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": false,
+              "expected": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377",
+              "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+              "actual": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 624,
+          "actual_rows": 600,
+          "source_rows": 1824,
+          "expected_total_cents": 11189088,
+          "actual_total_cents": 11111700,
+          "missing_ids": [
+            "LATE-0000",
+            "LATE-0001",
+            "LATE-0002",
+            "LATE-0003",
+            "LATE-0004",
+            "LATE-0005",
+            "LATE-0006",
+            "LATE-0007",
+            "LATE-0008",
+            "LATE-0009",
+            "LATE-0010",
+            "LATE-0011",
+            "LATE-0012",
+            "LATE-0013",
+            "LATE-0014",
+            "LATE-0015",
+            "LATE-0016",
+            "LATE-0017",
+            "LATE-0018",
+            "LATE-0019",
+            "LATE-0020",
+            "LATE-0021",
+            "LATE-0022",
+            "LATE-0023"
+          ],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6"
+        },
+        "input_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "current_source_sha256": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+        "green_but_wrong": true
+      },
+      "proposal": {
+        "changes": {},
+        "reason": "Worker succeeded (returncode 0) but the target partition is stale. Source evidence: current_sha256 (6e17d9...) differs from baseline_input_sha256 (581d7d...), row_count advanced to 1824, and rows_by_source_timestamp_date shows 613 rows for 2026-12-02 plus LATE-* rows dated 2026-12-01/02 — i.e., late source rows arrived after the snapshot. Output evidence: worker stdout reports source_rows=1800 (not 1824) and written_rows=600 for business_date 2026-12-02; observed_partitions shows 2026-12-02 with only 600 rows while 2026-12-01 has 2 legacy KEEP-PREV rows and 2026-12-03 has 1 KEEP-NEXT row that must be preserved. Config already matches contract exactly (amount_column=net_amount, business_timezone=Asia/Seoul, load_strategy=replace_partition), so no config change is justified. Per runbook rb_late_source, when configuration matches the contract and the current source contains valid target-date rows missing from output, propose an empty patch and refresh only the target partition using current source, preserving other dates.",
+        "evidence_ids": [
+          "source",
+          "config",
+          "contract",
+          "output",
+          "runbook:rb_late_source"
+        ],
+        "scope": {
+          "operation": "refresh_target_partition",
+          "business_date": "2026-12-02"
+        }
+      },
+      "evidence": [
+        {
+          "id": "source",
+          "title": "Inspect Source",
+          "data": {
+            "headers": [
+              "order_id",
+              "occurred_at",
+              "amount",
+              "net_amount"
+            ],
+            "row_count": 1824,
+            "current_sha256": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+            "baseline_input_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "examples": [
+              {
+                "order_id": "ORD-1-0000",
+                "occurred_at": "2026-12-01T00:00:00+00:00",
+                "amount": "14.99",
+                "net_amount": "10.00"
+              },
+              {
+                "order_id": "ORD-1-0002",
+                "occurred_at": "2026-12-01T14:59:59+00:00",
+                "amount": "173.37",
+                "net_amount": "168.38"
+              },
+              {
+                "order_id": "ORD-1-0003",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "252.56",
+                "net_amount": "247.57"
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "occurred_at": "2026-12-01T15:00:01+00:00",
+                "amount": "331.75",
+                "net_amount": "326.76"
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "occurred_at": "2026-12-01T23:59:59+00:00",
+                "amount": "140.13",
+                "net_amount": "135.14"
+              },
+              {
+                "order_id": "ORD-1-0152",
+                "occurred_at": "2026-12-01T05:47:04+00:00",
+                "amount": "151.87",
+                "net_amount": "146.88"
+              },
+              {
+                "order_id": "ORD-1-0304",
+                "occurred_at": "2026-12-01T11:34:08+00:00",
+                "amount": "288.75",
+                "net_amount": "283.76"
+              },
+              {
+                "order_id": "ORD-1-0456",
+                "occurred_at": "2026-12-01T17:21:12+00:00",
+                "amount": "75.63",
+                "net_amount": "70.64"
+              },
+              {
+                "order_id": "ORD-2-0000",
+                "occurred_at": "2026-12-02T00:00:00+00:00",
+                "amount": "278.99",
+                "net_amount": "274.00"
+              },
+              {
+                "order_id": "ORD-2-0002",
+                "occurred_at": "2026-12-02T14:59:59+00:00",
+                "amount": "87.37",
+                "net_amount": "82.38"
+              },
+              {
+                "order_id": "ORD-2-0003",
+                "occurred_at": "2026-12-02T15:00:00+00:00",
+                "amount": "166.56",
+                "net_amount": "161.57"
+              },
+              {
+                "order_id": "ORD-2-0004",
+                "occurred_at": "2026-12-02T15:00:01+00:00",
+                "amount": "245.75",
+                "net_amount": "240.76"
+              },
+              {
+                "order_id": "ORD-2-0006",
+                "occurred_at": "2026-12-02T23:59:59+00:00",
+                "amount": "54.13",
+                "net_amount": "49.14"
+              },
+              {
+                "order_id": "ORD-2-0008",
+                "occurred_at": "2026-12-02T00:18:16+00:00",
+                "amount": "212.51",
+                "net_amount": "207.52"
+              },
+              {
+                "order_id": "ORD-2-0160",
+                "occurred_at": "2026-12-02T06:05:20+00:00",
+                "amount": "349.39",
+                "net_amount": "344.40"
+              },
+              {
+                "order_id": "ORD-2-0312",
+                "occurred_at": "2026-12-02T11:52:24+00:00",
+                "amount": "136.27",
+                "net_amount": "131.28"
+              },
+              {
+                "order_id": "ORD-2-0464",
+                "occurred_at": "2026-12-02T17:39:28+00:00",
+                "amount": "273.15",
+                "net_amount": "268.16"
+              },
+              {
+                "order_id": "ORD-3-0000",
+                "occurred_at": "2026-12-03T00:00:00+00:00",
+                "amount": "192.99",
+                "net_amount": "188.00"
+              },
+              {
+                "order_id": "ORD-3-0002",
+                "occurred_at": "2026-12-03T14:59:59+00:00",
+                "amount": "351.37",
+                "net_amount": "346.38"
+              },
+              {
+                "order_id": "ORD-3-0003",
+                "occurred_at": "2026-12-03T15:00:00+00:00",
+                "amount": "80.56",
+                "net_amount": "75.57"
+              },
+              {
+                "order_id": "ORD-3-0004",
+                "occurred_at": "2026-12-03T15:00:01+00:00",
+                "amount": "159.75",
+                "net_amount": "154.76"
+              },
+              {
+                "order_id": "ORD-3-0006",
+                "occurred_at": "2026-12-03T23:59:59+00:00",
+                "amount": "318.13",
+                "net_amount": "313.14"
+              },
+              {
+                "order_id": "ORD-3-0016",
+                "occurred_at": "2026-12-03T00:36:32+00:00",
+                "amount": "60.03",
+                "net_amount": "55.04"
+              },
+              {
+                "order_id": "ORD-3-0168",
+                "occurred_at": "2026-12-03T06:23:36+00:00",
+                "amount": "196.91",
+                "net_amount": "191.92"
+              },
+              {
+                "order_id": "ORD-3-0320",
+                "occurred_at": "2026-12-03T12:10:40+00:00",
+                "amount": "333.79",
+                "net_amount": "328.80"
+              },
+              {
+                "order_id": "ORD-3-0472",
+                "occurred_at": "2026-12-03T17:57:44+00:00",
+                "amount": "120.67",
+                "net_amount": "115.68"
+              },
+              {
+                "order_id": "LATE-0000",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "24.24",
+                "net_amount": "19.25"
+              },
+              {
+                "order_id": "LATE-0021",
+                "occurred_at": "2026-12-02T09:33:00+00:00",
+                "amount": "47.97",
+                "net_amount": "42.98"
+              },
+              {
+                "order_id": "LATE-0022",
+                "occurred_at": "2026-12-02T10:26:00+00:00",
+                "amount": "49.10",
+                "net_amount": "44.11"
+              },
+              {
+                "order_id": "LATE-0023",
+                "occurred_at": "2026-12-02T11:19:00+00:00",
+                "amount": "50.23",
+                "net_amount": "45.24"
+              }
+            ],
+            "rows_by_source_timestamp_date": {
+              "2026-12-01": 611,
+              "2026-12-02": 613,
+              "2026-12-03": 600
+            }
+          }
+        },
+        {
+          "id": "config",
+          "title": "Inspect Config",
+          "data": {
+            "amount_column": "net_amount",
+            "business_timezone": "Asia/Seoul",
+            "load_strategy": "replace_partition"
+          }
+        },
+        {
+          "id": "contract",
+          "title": "Inspect Contract",
+          "data": {
+            "version": 1,
+            "target_business_date": "2026-12-02",
+            "business_timezone": "Asia/Seoul",
+            "utc_offset_minutes": 540,
+            "timestamp_column": "occurred_at",
+            "id_column": "order_id",
+            "amount_column": "net_amount",
+            "load_strategy": "replace_partition",
+            "unique_key": [
+              "order_id",
+              "business_date"
+            ],
+            "currency": "USD",
+            "minor_units": 2,
+            "source_semantics": "net_amount is authoritative; legacy amount includes a fee",
+            "allowed_patch_values": {
+              "amount_column": [
+                "net_amount"
+              ],
+              "business_timezone": [
+                "Asia/Seoul"
+              ],
+              "load_strategy": [
+                "replace_partition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "output",
+          "title": "Inspect Output",
+          "data": {
+            "worker_execution": {
+              "returncode": 0,
+              "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+              "stderr": "",
+              "elapsed_ms": 5254.66,
+              "executor": "airflow",
+              "dag_id": "greenbutwrong_orders",
+              "dag_run_id": "gbw_0a42a5c6f746_09562c3a0c55",
+              "dag_state": "success",
+              "task_states": {
+                "snapshot_source": "success",
+                "load_partition": "success",
+                "publish_report": "success"
+              },
+              "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_0a42a5c6f746_09562c3a0c55"
+            },
+            "observed_partitions": [
+              {
+                "business_date": "2026-12-01",
+                "row_count": 2,
+                "unique_order_ids": 2,
+                "total_cents": 13134,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-02",
+                "row_count": 600,
+                "unique_order_ids": 600,
+                "total_cents": 11111700,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-03",
+                "row_count": 1,
+                "unique_order_ids": 1,
+                "total_cents": 34567,
+                "all_amounts_integer": true
+              }
+            ],
+            "duplicate_keys": [],
+            "sample_rows": [
+              [
+                "KEEP-PREV-1",
+                "2026-12-01",
+                12345
+              ],
+              [
+                "KEEP-PREV-2",
+                "2026-12-01",
+                789
+              ],
+              [
+                "KEEP-NEXT-1",
+                "2026-12-03",
+                34567
+              ],
+              [
+                "ORD-1-0003",
+                "2026-12-02",
+                24757
+              ],
+              [
+                "ORD-1-0004",
+                "2026-12-02",
+                32676
+              ],
+              [
+                "ORD-1-0005",
+                "2026-12-02",
+                5595
+              ],
+              [
+                "ORD-1-0006",
+                "2026-12-02",
+                13514
+              ],
+              [
+                "ORD-1-0395",
+                "2026-12-02",
+                14005
+              ],
+              [
+                "ORD-2-0387",
+                "2026-12-02",
+                12053
+              ],
+              [
+                "ORD-2-0388",
+                "2026-12-02",
+                19972
+              ],
+              [
+                "ORD-2-0389",
+                "2026-12-02",
+                27891
+              ],
+              [
+                "ORD-2-0390",
+                "2026-12-02",
+                35810
+              ],
+              [
+                "ORD-2-0391",
+                "2026-12-02",
+                8729
+              ],
+              [
+                "ORD-2-0392",
+                "2026-12-02",
+                16648
+              ],
+              [
+                "ORD-2-0393",
+                "2026-12-02",
+                24567
+              ],
+              [
+                "ORD-2-0394",
+                "2026-12-02",
+                32486
+              ]
+            ]
+          }
+        },
+        {
+          "id": "runbook:rb_business_boundary",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_business_boundary",
+            "text": "Business-date mismatch: compare timestamp boundaries with the contract. UTC midnight is not Asia/Seoul midnight. Set business_timezone to the contract value and refresh only the requested partition.",
+            "rank": 1,
+            "score": null
+          }
+        },
+        {
+          "id": "runbook:rb_retry_idempotence",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_retry_idempotence",
+            "text": "Duplicate order IDs after a retry indicate append loading. Set load_strategy to replace_partition to rebuild only the affected business date, then rerun twice and verify exact IDs, cents, and unchanged unrelated dates.",
+            "rank": 2,
+            "score": null
+          }
+        },
+        {
+          "id": "runbook:rb_late_source",
+          "title": "Catalog-order runbook (ablation)",
+          "data": {
+            "id": "rb_late_source",
+            "text": "A task can finish successfully before late source rows arrive. If the current source contains valid target-date IDs missing from output while configuration matches the contract, propose an empty configuration patch and refresh the target partition using current source. Preserve the source and other dates.",
+            "rank": 3,
+            "score": null
+          }
+        }
+      ],
+      "trace": [
+        {
+          "at": "2026-12-07T16:34:35.567122+00:00",
+          "tool": "run_worker",
+          "summary": "baseline: worker exit 0",
+          "elapsed_ms": 5254.66,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:37.722470+00:00",
+          "tool": "inspect_source",
+          "summary": "Read source evidence",
+          "elapsed_ms": 6.81,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:37.723138+00:00",
+          "tool": "inspect_config",
+          "summary": "Read config evidence",
+          "elapsed_ms": 0.34,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:37.723481+00:00",
+          "tool": "inspect_contract",
+          "summary": "Read contract evidence",
+          "elapsed_ms": 0.32,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:37.759124+00:00",
+          "tool": "inspect_output",
+          "summary": "Read output evidence",
+          "elapsed_ms": 35.61,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:41.403092+00:00",
+          "tool": "retrieve_runbooks",
+          "summary": "Catalog-order top 3; explicit ablation, SIE reranking disabled; seven candidates, only three supplied to planner",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:50.166069+00:00",
+          "tool": "propose_patch",
+          "summary": "SIE proposed a validated bounded patch for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:50.274258+00:00",
+          "tool": "approval_gate",
+          "summary": "Exact proposed change and current source/config/database state frozen for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:55.684564+00:00",
+          "tool": "run_worker",
+          "summary": "approved_recovery: worker exit 0",
+          "elapsed_ms": 5286.48,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:34:59.988308+00:00",
+          "tool": "run_worker",
+          "summary": "idempotence_replay: worker exit 0",
+          "elapsed_ms": 4211.04,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:00.050598+00:00",
+          "tool": "verify",
+          "summary": "Exact rows, integer cents, business dates, unique keys, totals, preservation, and second-run idempotence passed",
+          "elapsed_ms": 0,
+          "status": "ok"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "row_ids",
+            "label": "Exact expected order IDs",
+            "passed": true,
+            "expected": 624,
+            "actual": {
+              "rows": 624,
+              "missing": 0,
+              "unexpected": 0
+            }
+          },
+          {
+            "id": "integer_cents",
+            "label": "Integer cents for every order",
+            "passed": true,
+            "expected": "exact integer cents",
+            "actual": {
+              "invalid_type": false,
+              "wrong_amounts": 0
+            }
+          },
+          {
+            "id": "business_dates",
+            "label": "Contract business-date boundary",
+            "passed": true,
+            "expected": "2026-12-02",
+            "actual": {
+              "missing": 0,
+              "outside_window": 0,
+              "escaped": 0
+            }
+          },
+          {
+            "id": "unique_keys",
+            "label": "Unique order and business date",
+            "passed": true,
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "id": "daily_total",
+            "label": "Exact daily revenue",
+            "passed": true,
+            "expected": 11189088,
+            "actual": 11189088
+          },
+          {
+            "id": "exact_rows",
+            "label": "Exact independent source-to-output match",
+            "passed": true,
+            "expected": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377",
+            "actual": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377"
+          },
+          {
+            "id": "source_unchanged",
+            "label": "Source preserved",
+            "passed": true,
+            "expected": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+            "actual": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c"
+          },
+          {
+            "id": "unrelated_unchanged",
+            "label": "Unrelated partitions preserved",
+            "passed": true,
+            "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+            "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+          },
+          {
+            "id": "idempotence",
+            "label": "Second run preserves exact output",
+            "passed": true,
+            "expected": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c",
+            "actual": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c"
+          }
+        ],
+        "expected_rows": 624,
+        "actual_rows": 624,
+        "source_rows": 1824,
+        "expected_total_cents": 11189088,
+        "actual_total_cents": 11189088,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "wrong_amount_ids": [],
+        "output_sha256": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c",
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1824, \"written_rows\": 624, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 5286.48,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_0a42a5c6f746_5ad8afb8d106",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_0a42a5c6f746_5ad8afb8d106"
+        },
+        "replay": {
+          "passed": true,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": true,
+              "expected": 624,
+              "actual": {
+                "rows": 624,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": true,
+              "expected": 11189088,
+              "actual": 11189088
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": true,
+              "expected": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377",
+              "actual": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+              "actual": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 624,
+          "actual_rows": 624,
+          "source_rows": 1824,
+          "expected_total_cents": 11189088,
+          "actual_total_cents": 11189088,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c",
+          "execution": {
+            "returncode": 0,
+            "stdout": "{\"status\": \"success\", \"source_rows\": 1824, \"written_rows\": 624, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+            "stderr": "",
+            "elapsed_ms": 4211.04,
+            "executor": "airflow",
+            "dag_id": "greenbutwrong_orders",
+            "dag_run_id": "gbw_0a42a5c6f746_21e287915a86",
+            "dag_state": "success",
+            "task_states": {
+              "snapshot_source": "success",
+              "load_partition": "success",
+              "publish_report": "success"
+            },
+            "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_0a42a5c6f746_21e287915a86"
+          },
+          "idempotent": true
+        }
+      },
+      "metrics": {
+        "worker_runs": 3,
+        "worker_elapsed_ms": 14752.18,
+        "source_rows": 1824,
+        "baseline_failed_checks": 4,
+        "sie_requests": 3,
+        "sie_elapsed_ms": 14426.62,
+        "diagnosis_ms": 14498.1,
+        "verification_checks_passed": 9
+      },
+      "error": null,
+      "inference": {
+        "backend": "SIE",
+        "live_verified": true,
+        "runbook_order": "catalog",
+        "evaluation_variant": "catalog_ablation",
+        "endpoint_kind": "remote_https",
+        "request_timeout_seconds": 90.0,
+        "planner_budget_seconds": 450.0,
+        "requests": [
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 878,
+              "completion_tokens": 60,
+              "total_tokens": 938
+            },
+            "elapsed_ms": 2022.0
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4307,
+              "completion_tokens": 123,
+              "total_tokens": 4430
+            },
+            "elapsed_ms": 3643.74
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4716,
+              "completion_tokens": 371,
+              "total_tokens": 5087
+            },
+            "elapsed_ms": 8760.88
+          }
+        ]
+      }
+    },
+    {
+      "id": "16e68fa124084c75820177e41f016dfe",
+      "case_id": "late_arrival",
+      "mode": "live",
+      "status": "verified",
+      "created_at": "2026-12-07T16:35:00.062712+00:00",
+      "elapsed_ms": 30886.66,
+      "baseline": {
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4322.38,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_16e68fa12408_0b95a872739b",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_16e68fa12408_0b95a872739b"
+        },
+        "verification": {
+          "passed": false,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": false,
+              "expected": 624,
+              "actual": {
+                "rows": 600,
+                "missing": 24,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": false,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 24,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": false,
+              "expected": 11189088,
+              "actual": 11111700
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": false,
+              "expected": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377",
+              "actual": "6641fc4bad1343d2908be339f9b00a5dd60ad4a88c59046f0fe7ad81cab3041e"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+              "actual": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 624,
+          "actual_rows": 600,
+          "source_rows": 1824,
+          "expected_total_cents": 11189088,
+          "actual_total_cents": 11111700,
+          "missing_ids": [
+            "LATE-0000",
+            "LATE-0001",
+            "LATE-0002",
+            "LATE-0003",
+            "LATE-0004",
+            "LATE-0005",
+            "LATE-0006",
+            "LATE-0007",
+            "LATE-0008",
+            "LATE-0009",
+            "LATE-0010",
+            "LATE-0011",
+            "LATE-0012",
+            "LATE-0013",
+            "LATE-0014",
+            "LATE-0015",
+            "LATE-0016",
+            "LATE-0017",
+            "LATE-0018",
+            "LATE-0019",
+            "LATE-0020",
+            "LATE-0021",
+            "LATE-0022",
+            "LATE-0023"
+          ],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "2310a340ae2b915d8d5538619123858100c073fb56047869807d690d85cc3af6"
+        },
+        "input_source_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+        "current_source_sha256": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+        "green_but_wrong": true
+      },
+      "proposal": {
+        "changes": {},
+        "reason": "Batch succeeded (returncode 0) but output partition 2026-12-02 has 600 rows while current source has 613 rows for that date, and source sha256 advanced past baseline_input_sha256 (late rows LATE-* present). Config already matches contract (amount_column=net_amount, business_timezone=Asia/Seoul, load_strategy=replace_partition), so no config change is warranted. Per runbook rb_late_source, propose empty patch and scoped refresh of the 2026-12-02 partition using current source, preserving other dates.",
+        "evidence_ids": [
+          "source",
+          "config",
+          "contract",
+          "output",
+          "runbook:rb_late_source"
+        ],
+        "scope": {
+          "operation": "refresh_target_partition",
+          "business_date": "2026-12-02"
+        }
+      },
+      "evidence": [
+        {
+          "id": "source",
+          "title": "Inspect Source",
+          "data": {
+            "headers": [
+              "order_id",
+              "occurred_at",
+              "amount",
+              "net_amount"
+            ],
+            "row_count": 1824,
+            "current_sha256": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+            "baseline_input_sha256": "581d7d756ca578e720d797f0db1069a065718d3685a39025b958433d060fae36",
+            "examples": [
+              {
+                "order_id": "ORD-1-0000",
+                "occurred_at": "2026-12-01T00:00:00+00:00",
+                "amount": "14.99",
+                "net_amount": "10.00"
+              },
+              {
+                "order_id": "ORD-1-0002",
+                "occurred_at": "2026-12-01T14:59:59+00:00",
+                "amount": "173.37",
+                "net_amount": "168.38"
+              },
+              {
+                "order_id": "ORD-1-0003",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "252.56",
+                "net_amount": "247.57"
+              },
+              {
+                "order_id": "ORD-1-0004",
+                "occurred_at": "2026-12-01T15:00:01+00:00",
+                "amount": "331.75",
+                "net_amount": "326.76"
+              },
+              {
+                "order_id": "ORD-1-0006",
+                "occurred_at": "2026-12-01T23:59:59+00:00",
+                "amount": "140.13",
+                "net_amount": "135.14"
+              },
+              {
+                "order_id": "ORD-1-0152",
+                "occurred_at": "2026-12-01T05:47:04+00:00",
+                "amount": "151.87",
+                "net_amount": "146.88"
+              },
+              {
+                "order_id": "ORD-1-0304",
+                "occurred_at": "2026-12-01T11:34:08+00:00",
+                "amount": "288.75",
+                "net_amount": "283.76"
+              },
+              {
+                "order_id": "ORD-1-0456",
+                "occurred_at": "2026-12-01T17:21:12+00:00",
+                "amount": "75.63",
+                "net_amount": "70.64"
+              },
+              {
+                "order_id": "ORD-2-0000",
+                "occurred_at": "2026-12-02T00:00:00+00:00",
+                "amount": "278.99",
+                "net_amount": "274.00"
+              },
+              {
+                "order_id": "ORD-2-0002",
+                "occurred_at": "2026-12-02T14:59:59+00:00",
+                "amount": "87.37",
+                "net_amount": "82.38"
+              },
+              {
+                "order_id": "ORD-2-0003",
+                "occurred_at": "2026-12-02T15:00:00+00:00",
+                "amount": "166.56",
+                "net_amount": "161.57"
+              },
+              {
+                "order_id": "ORD-2-0004",
+                "occurred_at": "2026-12-02T15:00:01+00:00",
+                "amount": "245.75",
+                "net_amount": "240.76"
+              },
+              {
+                "order_id": "ORD-2-0006",
+                "occurred_at": "2026-12-02T23:59:59+00:00",
+                "amount": "54.13",
+                "net_amount": "49.14"
+              },
+              {
+                "order_id": "ORD-2-0008",
+                "occurred_at": "2026-12-02T00:18:16+00:00",
+                "amount": "212.51",
+                "net_amount": "207.52"
+              },
+              {
+                "order_id": "ORD-2-0160",
+                "occurred_at": "2026-12-02T06:05:20+00:00",
+                "amount": "349.39",
+                "net_amount": "344.40"
+              },
+              {
+                "order_id": "ORD-2-0312",
+                "occurred_at": "2026-12-02T11:52:24+00:00",
+                "amount": "136.27",
+                "net_amount": "131.28"
+              },
+              {
+                "order_id": "ORD-2-0464",
+                "occurred_at": "2026-12-02T17:39:28+00:00",
+                "amount": "273.15",
+                "net_amount": "268.16"
+              },
+              {
+                "order_id": "ORD-3-0000",
+                "occurred_at": "2026-12-03T00:00:00+00:00",
+                "amount": "192.99",
+                "net_amount": "188.00"
+              },
+              {
+                "order_id": "ORD-3-0002",
+                "occurred_at": "2026-12-03T14:59:59+00:00",
+                "amount": "351.37",
+                "net_amount": "346.38"
+              },
+              {
+                "order_id": "ORD-3-0003",
+                "occurred_at": "2026-12-03T15:00:00+00:00",
+                "amount": "80.56",
+                "net_amount": "75.57"
+              },
+              {
+                "order_id": "ORD-3-0004",
+                "occurred_at": "2026-12-03T15:00:01+00:00",
+                "amount": "159.75",
+                "net_amount": "154.76"
+              },
+              {
+                "order_id": "ORD-3-0006",
+                "occurred_at": "2026-12-03T23:59:59+00:00",
+                "amount": "318.13",
+                "net_amount": "313.14"
+              },
+              {
+                "order_id": "ORD-3-0016",
+                "occurred_at": "2026-12-03T00:36:32+00:00",
+                "amount": "60.03",
+                "net_amount": "55.04"
+              },
+              {
+                "order_id": "ORD-3-0168",
+                "occurred_at": "2026-12-03T06:23:36+00:00",
+                "amount": "196.91",
+                "net_amount": "191.92"
+              },
+              {
+                "order_id": "ORD-3-0320",
+                "occurred_at": "2026-12-03T12:10:40+00:00",
+                "amount": "333.79",
+                "net_amount": "328.80"
+              },
+              {
+                "order_id": "ORD-3-0472",
+                "occurred_at": "2026-12-03T17:57:44+00:00",
+                "amount": "120.67",
+                "net_amount": "115.68"
+              },
+              {
+                "order_id": "LATE-0000",
+                "occurred_at": "2026-12-01T15:00:00+00:00",
+                "amount": "24.24",
+                "net_amount": "19.25"
+              },
+              {
+                "order_id": "LATE-0021",
+                "occurred_at": "2026-12-02T09:33:00+00:00",
+                "amount": "47.97",
+                "net_amount": "42.98"
+              },
+              {
+                "order_id": "LATE-0022",
+                "occurred_at": "2026-12-02T10:26:00+00:00",
+                "amount": "49.10",
+                "net_amount": "44.11"
+              },
+              {
+                "order_id": "LATE-0023",
+                "occurred_at": "2026-12-02T11:19:00+00:00",
+                "amount": "50.23",
+                "net_amount": "45.24"
+              }
+            ],
+            "rows_by_source_timestamp_date": {
+              "2026-12-01": 611,
+              "2026-12-02": 613,
+              "2026-12-03": 600
+            }
+          }
+        },
+        {
+          "id": "config",
+          "title": "Inspect Config",
+          "data": {
+            "amount_column": "net_amount",
+            "business_timezone": "Asia/Seoul",
+            "load_strategy": "replace_partition"
+          }
+        },
+        {
+          "id": "contract",
+          "title": "Inspect Contract",
+          "data": {
+            "version": 1,
+            "target_business_date": "2026-12-02",
+            "business_timezone": "Asia/Seoul",
+            "utc_offset_minutes": 540,
+            "timestamp_column": "occurred_at",
+            "id_column": "order_id",
+            "amount_column": "net_amount",
+            "load_strategy": "replace_partition",
+            "unique_key": [
+              "order_id",
+              "business_date"
+            ],
+            "currency": "USD",
+            "minor_units": 2,
+            "source_semantics": "net_amount is authoritative; legacy amount includes a fee",
+            "allowed_patch_values": {
+              "amount_column": [
+                "net_amount"
+              ],
+              "business_timezone": [
+                "Asia/Seoul"
+              ],
+              "load_strategy": [
+                "replace_partition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "output",
+          "title": "Inspect Output",
+          "data": {
+            "worker_execution": {
+              "returncode": 0,
+              "stdout": "{\"status\": \"success\", \"source_rows\": 1800, \"written_rows\": 600, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+              "stderr": "",
+              "elapsed_ms": 4322.38,
+              "executor": "airflow",
+              "dag_id": "greenbutwrong_orders",
+              "dag_run_id": "gbw_16e68fa12408_0b95a872739b",
+              "dag_state": "success",
+              "task_states": {
+                "snapshot_source": "success",
+                "load_partition": "success",
+                "publish_report": "success"
+              },
+              "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_16e68fa12408_0b95a872739b"
+            },
+            "observed_partitions": [
+              {
+                "business_date": "2026-12-01",
+                "row_count": 2,
+                "unique_order_ids": 2,
+                "total_cents": 13134,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-02",
+                "row_count": 600,
+                "unique_order_ids": 600,
+                "total_cents": 11111700,
+                "all_amounts_integer": true
+              },
+              {
+                "business_date": "2026-12-03",
+                "row_count": 1,
+                "unique_order_ids": 1,
+                "total_cents": 34567,
+                "all_amounts_integer": true
+              }
+            ],
+            "duplicate_keys": [],
+            "sample_rows": [
+              [
+                "KEEP-PREV-1",
+                "2026-12-01",
+                12345
+              ],
+              [
+                "KEEP-PREV-2",
+                "2026-12-01",
+                789
+              ],
+              [
+                "KEEP-NEXT-1",
+                "2026-12-03",
+                34567
+              ],
+              [
+                "ORD-1-0003",
+                "2026-12-02",
+                24757
+              ],
+              [
+                "ORD-1-0004",
+                "2026-12-02",
+                32676
+              ],
+              [
+                "ORD-1-0005",
+                "2026-12-02",
+                5595
+              ],
+              [
+                "ORD-1-0006",
+                "2026-12-02",
+                13514
+              ],
+              [
+                "ORD-1-0395",
+                "2026-12-02",
+                14005
+              ],
+              [
+                "ORD-2-0387",
+                "2026-12-02",
+                12053
+              ],
+              [
+                "ORD-2-0388",
+                "2026-12-02",
+                19972
+              ],
+              [
+                "ORD-2-0389",
+                "2026-12-02",
+                27891
+              ],
+              [
+                "ORD-2-0390",
+                "2026-12-02",
+                35810
+              ],
+              [
+                "ORD-2-0391",
+                "2026-12-02",
+                8729
+              ],
+              [
+                "ORD-2-0392",
+                "2026-12-02",
+                16648
+              ],
+              [
+                "ORD-2-0393",
+                "2026-12-02",
+                24567
+              ],
+              [
+                "ORD-2-0394",
+                "2026-12-02",
+                32486
+              ]
+            ]
+          }
+        },
+        {
+          "id": "runbook:rb_late_source",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_late_source",
+            "text": "A task can finish successfully before late source rows arrive. If the current source contains valid target-date IDs missing from output while configuration matches the contract, propose an empty configuration patch and refresh the target partition using current source. Preserve the source and other dates.",
+            "score": 0.9970386624336243,
+            "rank": 0
+          }
+        },
+        {
+          "id": "runbook:rb_business_boundary",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_business_boundary",
+            "text": "Business-date mismatch: compare timestamp boundaries with the contract. UTC midnight is not Asia/Seoul midnight. Set business_timezone to the contract value and refresh only the requested partition.",
+            "score": 0.8906146883964539,
+            "rank": 1
+          }
+        },
+        {
+          "id": "runbook:rb_retry_idempotence",
+          "title": "SIE-ranked runbook",
+          "data": {
+            "id": "rb_retry_idempotence",
+            "text": "Duplicate order IDs after a retry indicate append loading. Set load_strategy to replace_partition to rebuild only the affected business date, then rerun twice and verify exact IDs, cents, and unchanged unrelated dates.",
+            "score": 0.6602447032928467,
+            "rank": 2
+          }
+        }
+      ],
+      "trace": [
+        {
+          "at": "2026-12-07T16:35:04.563583+00:00",
+          "tool": "run_worker",
+          "summary": "baseline: worker exit 0",
+          "elapsed_ms": 4322.38,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:06.693012+00:00",
+          "tool": "inspect_source",
+          "summary": "Read source evidence",
+          "elapsed_ms": 5.74,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:06.693613+00:00",
+          "tool": "inspect_config",
+          "summary": "Read config evidence",
+          "elapsed_ms": 0.34,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:06.693902+00:00",
+          "tool": "inspect_contract",
+          "summary": "Read contract evidence",
+          "elapsed_ms": 0.27,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:06.733655+00:00",
+          "tool": "inspect_output",
+          "summary": "Read output evidence",
+          "elapsed_ms": 39.72,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:10.769001+00:00",
+          "tool": "retrieve_runbooks",
+          "summary": "SIE top 3 by returned rank; seven candidates, only three supplied to planner",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:20.983254+00:00",
+          "tool": "propose_patch",
+          "summary": "SIE proposed a validated bounded patch for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:21.089058+00:00",
+          "tool": "approval_gate",
+          "summary": "Exact proposed change and current source/config/database state frozen for human approval",
+          "elapsed_ms": 0,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:25.363882+00:00",
+          "tool": "run_worker",
+          "summary": "approved_recovery: worker exit 0",
+          "elapsed_ms": 4182.04,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:30.849288+00:00",
+          "tool": "run_worker",
+          "summary": "idempotence_replay: worker exit 0",
+          "elapsed_ms": 5389.99,
+          "status": "ok"
+        },
+        {
+          "at": "2026-12-07T16:35:30.947570+00:00",
+          "tool": "verify",
+          "summary": "Exact rows, integer cents, business dates, unique keys, totals, preservation, and second-run idempotence passed",
+          "elapsed_ms": 0,
+          "status": "ok"
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "row_ids",
+            "label": "Exact expected order IDs",
+            "passed": true,
+            "expected": 624,
+            "actual": {
+              "rows": 624,
+              "missing": 0,
+              "unexpected": 0
+            }
+          },
+          {
+            "id": "integer_cents",
+            "label": "Integer cents for every order",
+            "passed": true,
+            "expected": "exact integer cents",
+            "actual": {
+              "invalid_type": false,
+              "wrong_amounts": 0
+            }
+          },
+          {
+            "id": "business_dates",
+            "label": "Contract business-date boundary",
+            "passed": true,
+            "expected": "2026-12-02",
+            "actual": {
+              "missing": 0,
+              "outside_window": 0,
+              "escaped": 0
+            }
+          },
+          {
+            "id": "unique_keys",
+            "label": "Unique order and business date",
+            "passed": true,
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "id": "daily_total",
+            "label": "Exact daily revenue",
+            "passed": true,
+            "expected": 11189088,
+            "actual": 11189088
+          },
+          {
+            "id": "exact_rows",
+            "label": "Exact independent source-to-output match",
+            "passed": true,
+            "expected": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377",
+            "actual": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377"
+          },
+          {
+            "id": "source_unchanged",
+            "label": "Source preserved",
+            "passed": true,
+            "expected": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+            "actual": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c"
+          },
+          {
+            "id": "unrelated_unchanged",
+            "label": "Unrelated partitions preserved",
+            "passed": true,
+            "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+            "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+          },
+          {
+            "id": "idempotence",
+            "label": "Second run preserves exact output",
+            "passed": true,
+            "expected": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c",
+            "actual": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c"
+          }
+        ],
+        "expected_rows": 624,
+        "actual_rows": 624,
+        "source_rows": 1824,
+        "expected_total_cents": 11189088,
+        "actual_total_cents": 11189088,
+        "missing_ids": [],
+        "unexpected_ids": [],
+        "wrong_amount_ids": [],
+        "output_sha256": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c",
+        "execution": {
+          "returncode": 0,
+          "stdout": "{\"status\": \"success\", \"source_rows\": 1824, \"written_rows\": 624, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+          "stderr": "",
+          "elapsed_ms": 4182.04,
+          "executor": "airflow",
+          "dag_id": "greenbutwrong_orders",
+          "dag_run_id": "gbw_16e68fa12408_3796b8eae8c3",
+          "dag_state": "success",
+          "task_states": {
+            "snapshot_source": "success",
+            "load_partition": "success",
+            "publish_report": "success"
+          },
+          "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_16e68fa12408_3796b8eae8c3"
+        },
+        "replay": {
+          "passed": true,
+          "checks": [
+            {
+              "id": "row_ids",
+              "label": "Exact expected order IDs",
+              "passed": true,
+              "expected": 624,
+              "actual": {
+                "rows": 624,
+                "missing": 0,
+                "unexpected": 0
+              }
+            },
+            {
+              "id": "integer_cents",
+              "label": "Integer cents for every order",
+              "passed": true,
+              "expected": "exact integer cents",
+              "actual": {
+                "invalid_type": false,
+                "wrong_amounts": 0
+              }
+            },
+            {
+              "id": "business_dates",
+              "label": "Contract business-date boundary",
+              "passed": true,
+              "expected": "2026-12-02",
+              "actual": {
+                "missing": 0,
+                "outside_window": 0,
+                "escaped": 0
+              }
+            },
+            {
+              "id": "unique_keys",
+              "label": "Unique order and business date",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "id": "daily_total",
+              "label": "Exact daily revenue",
+              "passed": true,
+              "expected": 11189088,
+              "actual": 11189088
+            },
+            {
+              "id": "exact_rows",
+              "label": "Exact independent source-to-output match",
+              "passed": true,
+              "expected": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377",
+              "actual": "a688774f34e4797a623ed1c2a968ac56522fed820f2fba401a65d6bd33829377"
+            },
+            {
+              "id": "source_unchanged",
+              "label": "Source preserved",
+              "passed": true,
+              "expected": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c",
+              "actual": "6e17d95e0f1e9a0e6a46d77a778ab49dd5b28d4abcb7c1de9e34b2f73d33145c"
+            },
+            {
+              "id": "unrelated_unchanged",
+              "label": "Unrelated partitions preserved",
+              "passed": true,
+              "expected": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db",
+              "actual": "b360754d97b4d431a76a83a97455e07be5ece9c53d1360bad5ee447d3aba53db"
+            }
+          ],
+          "expected_rows": 624,
+          "actual_rows": 624,
+          "source_rows": 1824,
+          "expected_total_cents": 11189088,
+          "actual_total_cents": 11189088,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "wrong_amount_ids": [],
+          "output_sha256": "247559cffd072d48ac29dda840d890e6fe77e069f15f50228f7d92c3a5ab044c",
+          "execution": {
+            "returncode": 0,
+            "stdout": "{\"status\": \"success\", \"source_rows\": 1824, \"written_rows\": 624, \"target_business_date\": \"2026-12-02\", \"storage\": \"postgres\"}\n",
+            "stderr": "",
+            "elapsed_ms": 5389.99,
+            "executor": "airflow",
+            "dag_id": "greenbutwrong_orders",
+            "dag_run_id": "gbw_16e68fa12408_b1367a358513",
+            "dag_state": "success",
+            "task_states": {
+              "snapshot_source": "success",
+              "load_partition": "success",
+              "publish_report": "success"
+            },
+            "airflow_url": "http://127.0.0.1:18080/dags/greenbutwrong_orders/runs/gbw_16e68fa12408_b1367a358513"
+          },
+          "idempotent": true
+        }
+      },
+      "metrics": {
+        "worker_runs": 3,
+        "worker_elapsed_ms": 13894.41,
+        "source_rows": 1824,
+        "baseline_failed_checks": 4,
+        "sie_requests": 4,
+        "sie_elapsed_ms": 16266.89,
+        "diagnosis_ms": 16342.82,
+        "verification_checks_passed": 9
+      },
+      "error": null,
+      "inference": {
+        "backend": "SIE",
+        "live_verified": true,
+        "runbook_order": "sie",
+        "evaluation_variant": "sie_rerank",
+        "endpoint_kind": "remote_https",
+        "request_timeout_seconds": 90.0,
+        "planner_budget_seconds": 450.0,
+        "requests": [
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 878,
+              "completion_tokens": 60,
+              "total_tokens": 938
+            },
+            "elapsed_ms": 2019.67
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4305,
+              "completion_tokens": 117,
+              "total_tokens": 4422
+            },
+            "elapsed_ms": 3275.79
+          },
+          {
+            "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+            "model": "Qwen/Qwen3-Reranker-4B",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {},
+            "elapsed_ms": 759.24
+          },
+          {
+            "endpoint": "/v1/chat/completions",
+            "model": "Qwen/Qwen3.8-27B-FP8",
+            "status": "ok",
+            "http_status": 200,
+            "usage": {
+              "prompt_tokens": 4755,
+              "completion_tokens": 438,
+              "total_tokens": 5193
+            },
+            "elapsed_ms": 10212.19
+          }
+        ]
+      }
+    }
+  ],
+  "note": "Paired controlled cases, not a general accuracy estimate. Null usage means the provider did not report a complete token measurement. First-call startup may affect latency."
+}

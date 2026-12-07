@@ -1,0 +1,59 @@
+name: greenbutwrong
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow-local
+      POSTGRES_DB: airflow
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - warehouse:/var/lib/postgresql/data
+      - ./infra/01-warehouse.sql:/docker-entrypoint-initdb.d/01-warehouse.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow-local@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/config/simple-auth.json
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://localhost:8080/execution/
+      AIRFLOW__API_AUTH__JWT_SECRET: greenbutwrong-local-lab-only
+      AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "10"
+      AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "10"
+      AIRFLOW__LOGGING__LOGGING_LEVEL: WARNING
+      GBW_POSTGRES_DSN: postgresql://airflow:airflow-local@postgres:5432/warehouse
+      GBW_PROJECT_ROOT: /opt/greenbutwrong
+      PYTHONPATH: /opt/greenbutwrong
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./infra/simple-auth.json:/opt/airflow/config/simple-auth.json
+      - ./rescue:/opt/greenbutwrong/rescue:ro
+      - ./runs:/opt/greenbutwrong/runs
+      - airflow-logs:/opt/airflow/logs
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 20
+volumes:
+  warehouse:
+  airflow-logs:

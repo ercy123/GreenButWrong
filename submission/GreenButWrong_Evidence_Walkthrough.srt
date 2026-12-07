@@ -1,0 +1,163 @@
+1
+00:00:00,000 --> 00:00:01,632
+All tasks passed.
+
+2
+00:00:01,632 --> 00:00:04,351
+Yesterday's revenue is still wrong.
+
+3
+00:00:04,351 --> 00:00:12,509
+GreenButWrong investigates silent data errors, proposes a bounded recovery, and proves the result after approval.
+
+4
+00:00:12,509 --> 00:00:16,317
+This video walks through recorded execution evidence.
+
+5
+00:00:17,517 --> 00:00:21,118
+The tasks and database changes are real.
+
+6
+00:00:21,118 --> 00:00:23,176
+The orders are synthetic.
+
+7
+00:00:23,176 --> 00:00:27,807
+This video replays recorded evidence from actual SIE inference.
+
+8
+00:00:27,807 --> 00:00:35,010
+Twelve provider requests succeeded: three runbook ranking calls and nine tool calling planning requests.
+
+9
+00:00:35,010 --> 00:00:38,097
+The database repairs were independently verified.
+
+10
+00:00:39,297 --> 00:00:42,988
+Both actual and expected row counts are six hundred.
+
+11
+00:00:42,988 --> 00:00:46,680
+Yet two hundred and nine order identifiers are wrong.
+
+12
+00:00:46,680 --> 00:00:51,602
+The batch selected a UTC window instead of the contract business window.
+
+13
+00:00:51,602 --> 00:00:56,523
+Correcting the timezone and refreshing that date passes all nine final checks.
+
+14
+00:00:57,723 --> 00:01:01,786
+The retry incident contains thirty one duplicate orders.
+
+15
+00:01:01,786 --> 00:01:05,340
+The task succeeds, but revenue is overstated.
+
+16
+00:01:05,340 --> 00:01:09,910
+A target partition replacement restores six hundred exact records.
+
+17
+00:01:09,910 --> 00:01:14,480
+A second real Airflow run produces the identical output.
+
+18
+00:01:15,680 --> 00:01:20,758
+Twenty four orders arrive after the baseline report has been published.
+
+19
+00:01:20,758 --> 00:01:25,374
+The configuration is correct, so the repair changes no configuration.
+
+20
+00:01:25,374 --> 00:01:29,529
+It refreshes the target date from the current source.
+
+21
+00:01:29,529 --> 00:01:33,221
+Exact records and unrelated date preservation both pass.
+
+22
+00:01:34,421 --> 00:01:39,074
+The operator approves a precise scope, not an open ended instruction.
+
+23
+00:01:39,074 --> 00:01:43,303
+Approval is tied to the exact plan and observed state.
+
+24
+00:01:43,303 --> 00:01:50,070
+The fixed worker performs the repair, and an independent verifier decides whether the data is correct.
+
+25
+00:01:50,070 --> 00:01:52,608
+The planner cannot edit that verifier.
+
+26
+00:01:53,808 --> 00:01:58,905
+A request to truncate the entire warehouse is outside the allowed tools.
+
+27
+00:01:58,905 --> 00:02:04,002
+The saved refusal records matching configuration and database hashes before and after.
+
+28
+00:02:04,002 --> 00:02:09,949
+Reused approvals and changed source or database state also cannot authorize a new repair.
+
+29
+00:02:11,149 --> 00:02:14,599
+Actual observations drive a runbook retrieval query.
+
+30
+00:02:14,599 --> 00:02:20,514
+SIE reranks the candidates before the tool calling planner proposes a repair.
+
+31
+00:02:20,514 --> 00:02:26,429
+A single paired trial recovered 3/3 catalog-order cases and 3/3 SIE-reranked cases.
+
+32
+00:02:26,429 --> 00:02:32,344
+Both variants used the same planner, seven candidate documents and top-three budget.
+
+33
+00:02:32,344 --> 00:02:37,273
+This small experiment does not establish a general performance advantage.
+
+34
+00:02:38,473 --> 00:02:46,981
+The live SIE experiment verifies three controlled recoveries and twenty seven final checks across nine actual DAG executions.
+
+35
+00:02:46,981 --> 00:02:51,235
+Every original DAG was green while data checks failed.
+
+36
+00:02:51,235 --> 00:02:56,434
+These results are reproducible engineering evidence, not a production accuracy estimate.
+
+37
+00:02:57,634 --> 00:03:01,938
+The prototype supports one fixed contract and target date.
+
+38
+00:03:01,938 --> 00:03:08,632
+It stops on verification failure and does not claim automatic rollback or universal recovery.
+
+39
+00:03:08,632 --> 00:03:12,936
+Source, measured evidence and reproducible instructions accompany the project.
+
+40
+00:03:12,936 --> 00:03:14,848
+Green means it ran.
+
+41
+00:03:14,848 --> 00:03:17,239
+Proof means it is right.

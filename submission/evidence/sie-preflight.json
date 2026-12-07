@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-07T16:28:57.020972+00:00",
+  "service_origin": "https://api.superlinked.com",
+  "status": "ok",
+  "ranked_ids": [
+    "idempotence",
+    "timezone"
+  ],
+  "requests": [
+    {
+      "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "status": "ok",
+      "http_status": 200,
+      "usage": {},
+      "elapsed_ms": 908.42
+    }
+  ]
+}

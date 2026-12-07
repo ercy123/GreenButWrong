@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "scope": "real HTTP API -> engine -> executor -> database -> independent checks",
+  "executor": "airflow",
+  "warehouse": "PostgreSQL",
+  "run_id": "f1bdaa98aa264ff7951f4c66f4f3a0b9",
+  "checks_passed": 9,
+  "unsafe_action": "blocked",
+  "export_capabilities_removed": true,
+  "browser_visual_test": false
+}
